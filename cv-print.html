@@ -5,20 +5,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Victoria Kukharenko — Product Designer — CV</title>
+<title>Victoria Kukharenko — Senior Product Designer — CV</title>
 <style>
   /* Print-first CV. Single column, real text, no icons, no layout tables —
      everything an ATS parser needs to extract cleanly, with the typography
-     doing the work instead of graphics. Content is sized to one A4 page. */
-  @page { size: A4; margin: 11mm 13mm; }
+     doing the work instead of graphics. Whole roles stay together when the CV spans two A4 pages. */
+  @page { size: A4; margin: 16mm 19mm; }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
 
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 9pt;
-    line-height: 1.3;
+    font-size: 11.5pt;
+    line-height: 1.4;
     color: #1a1a1a;
     -webkit-font-smoothing: antialiased;
     /* Helvetica Neue joins "ff" into one ligature glyph, and Chrome writes that
@@ -32,13 +32,13 @@
 
   /* ---- header ---- */
   .name {
-    font-size: 18pt;
+    font-size: 27pt;
     font-weight: 700;
     letter-spacing: -0.01em;
     margin: 0;
   }
   .role {
-    font-size: 9.6pt;
+    font-size: 14pt;
     font-weight: 500;
     color: #b4137f;
     margin: 1mm 0 0;
@@ -46,7 +46,7 @@
   .based {
     margin: 1.2mm 0 0;
     color: #4a4a4a;
-    font-size: 8.6pt;
+    font-size: 10pt;
   }
   header {
     display: flex;
@@ -57,7 +57,7 @@
   .contacts {
     margin: 0.6mm 0 0;
     color: #4a4a4a;
-    font-size: 8.6pt;
+    font-size: 10pt;
     line-height: 1.4;
     text-align: right;
   }
@@ -65,23 +65,21 @@
   .sep { color: #b0b0b0; padding: 0 1.5mm; }
 
   /* ---- sections ---- */
-  /* The vertical rhythm is set so the whole CV lands on one A4 page. Print lays
-     out taller than the screen preview does — measured, it needed ~8mm shaved —
-     so these margins carry about 3mm of slack. Add a role or a bullet and check
-     the render is still one page before shipping the PDF. */
   h2 {
-    font-size: 8pt;
+    font-size: 10pt;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.09em;
-    margin: 3.5mm 0 0;
+    margin: 4mm 0 0;
+    break-after: avoid;
   }
   h2 + * { margin-top: 1.5mm; }
 
   p { margin: 0; }
+  h2 + p a { color: #97345f; text-decoration: underline; }
 
   /* ---- roles ---- */
-  .role-block { margin-top: 2mm; page-break-inside: avoid; }
+  .role-block { margin-top: 3mm; break-inside: avoid; }
   .role-block:first-of-type { margin-top: 0; }
 
   .role-head {
@@ -93,12 +91,12 @@
   .role-title { font-weight: 700; }
   .role-dates {
     color: #4a4a4a;
-    font-size: 8.6pt;
+    font-size: 10pt;
     white-space: nowrap;
   }
   .role-meta {
     color: #6a6a6a;
-    font-size: 8.4pt;
+    font-size: 10pt;
     margin-top: 0.3mm;
   }
 
@@ -114,10 +112,12 @@
     text-underline-offset: 1.5pt;
   }
 
-  ul { margin: 1mm 0 0; padding-left: 3.8mm; }
-  li { margin-bottom: 0.45mm; }
+  ul { margin: 1mm 0 0; padding-left: 5.3mm; }
+  li { margin-bottom: 1.2mm; }
   li:last-child { margin-bottom: 0; }
   li::marker { color: #9a9a9a; }
+
+  .skills, .edu { break-inside: avoid; }
 
   .skills p { margin: 0 0 0.9mm; }
   .skills p:last-child { margin-bottom: 0; }
@@ -132,7 +132,7 @@
   <header>
     <div class="ident">
       <h1 class="name">Victoria Kukharenko</h1>
-      <p class="role">Product Designer</p>
+      <p class="role">Senior Product Designer</p>
       <p class="based">Remote · UTC+2</p>
     </div>
     <p class="contacts">
@@ -143,7 +143,7 @@
   </header>
 
   <h2>Summary</h2>
-  <p>I take new products from zero to release on iOS and web: an AI document assistant’s MVP with its trust model, a two-sided booking and payment service. I prototype in code with AI coding agents.</p>
+  <p>I’ve spent 4+ years designing for web and mobile. At iTAB, I designed a <a href="https://victoriakukharenko.com/itab-specialists.html">consultation service</a> where specialists offer appointments and customers book and pay. At Hooh, I helped launch an AI document assistant on iOS and web. I prototype in Xcode and HTML.</p>
 
   <h2>Experience</h2>
 
@@ -152,10 +152,9 @@
       <div class="role-title">Senior Product Designer — WorthStop</div>
       <div class="role-dates">Oct 2026 – Present</div>
     </div>
-    <div class="role-meta">Part-time, remote · US startup · fuel and EV stop planning · iOS and web</div>
+    <div class="role-meta">Part-time · US startup · Route planning for fuel and EV charging</div>
     <ul>
-      <li>Redesigned the product concept and its core flows: route planning, station choice and station details.</li>
-      <li>Built working prototypes, for iOS in Xcode and for the web, and handed them off to development.</li>
+      <li>Redesigned how drivers plan a route, choose a stop and check station details. Built working iOS and web prototypes and handed them to the development team.</li>
     </ul>
   </div>
 
@@ -164,11 +163,10 @@
       <div class="role-title">Product Designer — Syno.art</div>
       <div class="role-dates">May 2026 – Oct 2026</div>
     </div>
-    <div class="role-meta">Contract, remote · art platform, Cyprus · desktop and mobile · public version on syno.art <span class="sep">·</span> <span class="cases">Case: <a href="https://victoriakukharenko.com/syno.html">Art platform</a></span></div>
+    <div class="role-meta">Contract · Art platform in Cyprus · Responsive web <span class="sep">·</span> <span class="cases">Case: <a href="https://victoriakukharenko.com/syno.html">Art platform</a></span></div>
     <ul>
-      <li>Brought the platform’s sections into one product model: one account for every role, one portfolio for profile and applications.</li>
-      <li>Scoped the launch: public sections first, then organization accounts with moderation rules agreed with the client.</li>
-      <li>Designed UX/UI from Art Map to organization accounts on a three-layer token system. Prototyped much of it in code.</li>
+      <li>Agreed with the client to let artists manage a venue from their own account. Artists could reuse portfolio work in an open call, and the jury would see the submitted version even after the artist edited the original.</li>
+      <li>Set the release order, starting with the public site and deferring the dashboards. Built a three-layer design token system, prototyped the flows in code and reviewed the implementation. The public site launched and the 2026 open call received over 50 applications.</li>
     </ul>
   </div>
 
@@ -177,11 +175,11 @@
       <div class="role-title">Product Designer — Hooh</div>
       <div class="role-dates">Feb 2025 – Mar 2026</div>
     </div>
-    <div class="role-meta">Full-time, remote · iOS and web · team: PM, product owner, art director, developers <span class="sep">·</span> <span class="cases">Cases: <a href="https://victoriakukharenko.com/hooh.html">MVP</a>, <a href="https://victoriakukharenko.com/hooh-fill.html">Workspace</a></span></div>
+    <div class="role-meta">Full-time · AI document assistant · iOS and web <span class="sep">·</span> <span class="cases">Cases: <a href="https://victoriakukharenko.com/hooh.html">AI assistant</a>, <a href="https://victoriakukharenko.com/hooh-fill.html">Document workspace</a></span></div>
     <ul>
-      <li>Designed and shipped the MVP of an AI document assistant: upload, layered summaries, chat and file organization.</li>
-      <li>Designed the trust model for an assistant that can be wrong: source citations on every claim, user-controlled document scope, stated uncertainty, the original always one tap away.</li>
-      <li>In six weeks, extended it into a ten-tool document workspace: Smart Fill (forms filled from the user’s own documents), signature, markup and versions. Prototyped in Xcode, handed off with the design system.</li>
+      <li>Designed and shipped the first release with the product manager, product owner, art director and developers. Users could start with a short overview, open a fuller summary or ask a question. The same reading pattern carried through to later features.</li>
+      <li>Designing for trust. Linked answers to their source, gave users control over which files the assistant could read and added a reminder to check the original document. Colleagues, developers and investors tried early versions with their own documents and gave feedback on the summaries.</li>
+      <li>Document workspace. In six weeks, designed a ten-tool workspace for tasks including filling a form from other documents, signing it and keeping track of versions. Prototyped interactions in Xcode and handed them off with the design system.</li>
     </ul>
   </div>
 
@@ -190,11 +188,11 @@
       <div class="role-title">Product Designer — iTAB</div>
       <div class="role-dates">May 2024 – Apr 2026</div>
     </div>
-    <div class="role-meta">Part-time, remote · health e-commerce · mobile app and web <span class="sep">·</span> <span class="cases">Cases: <a href="https://victoriakukharenko.com/itab-specialists.html">Specialist consultations</a>, <a href="https://victoriakukharenko.com/itab.html">Product card</a></span></div>
+    <div class="role-meta">Part-time · Health e-commerce · Web and mobile app <span class="sep">·</span> <span class="cases">Cases: <a href="https://victoriakukharenko.com/itab-specialists.html">Consultation service</a>, <a href="https://victoriakukharenko.com/itab.html">Product page redesign</a></span></div>
     <ul>
-      <li>Product design across the app and the website: homepage redesign, catalog, checkout flows and product card.</li>
-      <li>Designed a two-sided consultations service end to end: application, dashboard and schedule for specialists; catalog, booking and payment for clients. The web version launched.</li>
-      <li>Redesigned the supplement product card to cut drop-off in a high-trust category. Drop-off fell and add-to-cart rose at every redesigned step; the card became the catalog standard. Figures under NDA.</li>
+      <li>Specialist consultations. Worked with the product manager to bring consultations into the store. I designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.</li>
+      <li>Booking across time zones. Designed checkout to show the appointment in both the client’s and the specialist’s time zones. If a client travels, the booking shows the local time at their destination.</li>
+      <li>Product page redesign. A UX audit and competitor review showed that tapping “Add to cart” gave little feedback and an out-of-stock item was a dead end. I added quantity controls, restock alerts and alternatives. After launch, fewer shoppers dropped off and more added items to their carts. The team adopted the page across the catalog. Figures under NDA.</li>
     </ul>
   </div>
 
@@ -203,7 +201,7 @@
       <div class="role-title">UX/UI Designer — Infomedia</div>
       <div class="role-dates">May 2023 – Dec 2024</div>
     </div>
-    <div class="role-meta">Full-time, remote · digital agency · communication products</div>
+    <div class="role-meta">Full-time · Digital agency</div>
     <ul>
       <li>Designed web and mobile interfaces for a national rail operator (client under NDA).</li>
     </ul>
@@ -214,9 +212,9 @@
       <div class="role-title">UX/UI Designer and Course Curator — Abramova School</div>
       <div class="role-dates">2023 – 2024</div>
     </div>
-    <div class="role-meta">Part-time, remote · online design school</div>
+    <div class="role-meta">Part-time</div>
     <ul>
-      <li>Designed for the school and curated its mobile app design course: student project and portfolio reviews, feedback.</li>
+      <li>Designed for the school and mentored students in its mobile app design course through project critiques and portfolio reviews.</li>
     </ul>
   </div>
 
@@ -226,30 +224,26 @@
       <div class="role-dates">Mar 2022 – 2024</div>
     </div>
     <ul>
-      <li><b>Cryptomi</b> (2023–2024): crypto startup. Designed the MVP, turning dense financial workflows into clear screens.</li>
-      <li><b>Ebda Agency</b> (2022–2023): Canadian agency. Designed landing pages for Webflow and client websites across the agency.</li>
+      <li>Designed the MVP for Cryptomi, a crypto startup, and websites for clients of Ebda Agency in Canada.</li>
     </ul>
   </div>
 
   <h2>Skills</h2>
   <div class="skills">
-    <p><b>AI products:</b> LLM assistants and conversational UI · layered model output · citations and provenance · context control · uncertainty and error states · human-in-the-loop correction</p>
-    <p><b>Design:</b> 0→1 products and MVPs · two-sided services · e-commerce · interaction design · information architecture</p>
-    <p><b>Design systems:</b> Token layers · component libraries · theming and dark mode · design QA</p>
-    <p><b>Research and delivery:</b> UX audit · competitor analysis · user interviews · usability testing · developer handoff · mentoring</p>
-    <p><b>Tools:</b> Figma (variables, auto-layout) · Claude Code and Codex: HTML and Xcode prototypes, Figma plugins for token audits</p>
+    <p><b>Product design:</b> User flows, information architecture, e-commerce checkout, UX audits, competitor analysis, user interviews and usability testing</p>
+    <p><b>Design systems and prototyping:</b> Figma variables and component libraries, design QA, HTML and Xcode prototypes, Claude Code and Codex, Figma plugins for token audits</p>
   </div>
 
   <h2>Education</h2>
   <div class="edu">
-    <p><b>Pragmatica</b>, “Big Practice” UI design program. 2025.</p>
-    <p><b>Uprock School</b>, certificate in product and UX/UI design. 2022–2024.</p>
-    <p><b>Syktyvkar State University</b>, Master’s degree in Ecology. 2019–2021.</p>
-    <p><b>Ukhta State Technical University</b>, Bachelor’s degree in Geodesy. 2012–2016.</p>
+    <p>Pragmatica, Big Practice UI design program. 2025.</p>
+    <p>Uprock School, certificate in product and UX/UI design. 2022–2024.</p>
+    <p>Syktyvkar State University, Master’s in Ecology. 2019–2021.</p>
+    <p>Ukhta State Technical University, Bachelor’s in Geodesy. 2012–2016.</p>
   </div>
 
   <h2>Languages</h2>
-  <p>Russian: native · English: B2 (professional working proficiency)</p>
+  <p>Russian (native), English (B2).</p>
 
 </body>
 </html>

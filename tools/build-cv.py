@@ -32,9 +32,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # The Russian CV. Same parser, same grammar, same section keys — only the
 # values and the rendered labels differ, so the two cannot drift structurally.
-# There is no Russian print sheet or PDF: the sheet's spacing is tuned to fit
-# one page of English, and Russian runs longer. The Russian page therefore
-# offers the English PDF, and says so on the button.
+# Both web pages link to the same English PDF.
 RU_SRC = os.path.join(ROOT, "cv.ru.md")
 RU_PAGE_OUT = os.path.join(ROOT, "ru", "cv.html")
 RU_PAGE_TPL = os.path.join(ROOT, "tools", "cv-page.ru.template.html")
@@ -165,6 +163,17 @@ def inline(text):
     return out
 
 
+def summary_html(doc, absolute=False):
+    """Render case links in the summary and resolve them for offline PDF readers."""
+    parts = re.split(r"\[([^\]]+)\]\(([^)\s]+)\)", doc["summary"])
+    result = [inline(parts[0])]
+    for label, href, tail in zip(parts[1::3], parts[2::3], parts[3::3]):
+        if absolute:
+            href = urljoin(doc["meta"]["Portfolio"], href)
+        result.extend((link(href, inline(label)), inline(tail)))
+    return "".join(result)
+
+
 def bind_dashes(escaped):
     """Keep a spaced dash on the line of the word before it.
 
@@ -190,7 +199,7 @@ def page_body(doc, lang="en"):
     # The headline is the one line written for the page rather than the sheet.
     headline = doc["meta"].get("Headline", doc["role"])
     a(f'        <h1 class="cv__title">{nbsp_last(text(headline))}</h1>')
-    a(f'        <p class="cv__summary">{text(doc["summary"])}</p>')
+    a(f'        <p class="cv__summary">{bind_dashes(summary_html(doc))}</p>')
     a('        <div class="cv__actions">')
     a('          <!-- ?v= is bumped whenever the PDF is re-rendered from cv-print.html,')
     a('               since it is replaced in place and would otherwise stay cached. -->')
@@ -279,7 +288,7 @@ def print_body(doc):
     a('  </header>')
     a('')
     a('  <h2>Summary</h2>')
-    a(f'  <p>{inline(doc["summary"])}</p>')
+    a(f'  <p>{summary_html(doc, absolute=True)}</p>')
     a('')
     a('  <h2>Experience</h2>')
     for r in doc["experience"]:
@@ -289,9 +298,8 @@ def print_body(doc):
         a(f'      <div class="role-title">{inline(r["title"])}</div>')
         a(f'      <div class="role-dates">{inline(r["dates"])}</div>')
         a('    </div>')
-        # The case links ride on the meta line rather than a line of their own:
-        # the sheet is tuned to fill one page exactly, and two extra block lines
-        # spill it. Hrefs are absolute — a relative one in a PDF that has been
+        # Keep the case links with the role metadata. Hrefs are absolute:
+        # a relative link in a PDF that has been
         # mailed on resolves against nothing. The visible text is the case's
         # short name from cv.md; a file path meant nothing on paper or to a parser.
         meta = inline(sentence_case(r["meta"])) if r["meta"] else ""
@@ -484,11 +492,9 @@ def main():
             return 1
         size = os.path.getsize(PDF_OUT) / 1024
         print(f"{os.path.basename(PDF_OUT)}: {pages} page(s), {size:.0f} KB")
-        if pages != 1:
-            # The sheet's spacing is tuned to fit one page with ~3mm to spare;
-            # spilling means the content grew past it. See cv-print.template.html.
-            print("build-cv: WARNING — the sheet is no longer one page. "
-                  "Trim a line or tighten the rhythm in cv-print.template.html.",
+        if not 1 <= pages <= 2:
+            print("build-cv: expected a one- or two-page CV. "
+                  "Check the print layout in cv-print.template.html.",
                   file=sys.stderr)
             return 1
         # Both pages embed the PDF's ?v=; rebuild so they agree.

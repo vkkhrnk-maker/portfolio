@@ -28,7 +28,7 @@
 -->
 
 # Victoria Kukharenko
-## Product Designer
+## Senior Product Designer
 
 Based: Remote · UTC+2
 Email: vkkhrnk@gmail.com
@@ -36,78 +36,72 @@ Telegram: @Victoria_UxUi
 Portfolio: https://victoriakukharenko.com/
 LinkedIn: https://www.linkedin.com/in/viktoria-kukharenko
 Focus: AI interfaces, SaaS and e-commerce
-Headline: Product designer for mobile and web
+Headline: Senior Product Designer
 
 ## Summary
 
-I take new products from zero to release on iOS and web: an AI document assistant’s MVP with its trust model, a two-sided booking and payment service. I prototype in code with AI coding agents.
+I’ve spent 4+ years designing for web and mobile. At iTAB, I designed a [consultation service](itab-specialists.html) where specialists offer appointments and customers book and pay. At Hooh, I helped launch an AI document assistant on iOS and web. I prototype in Xcode and HTML.
 
 ## Experience
 
 ### Senior Product Designer — WorthStop
-**Oct 2026 – Present · part-time, remote · US startup · fuel and EV stop planning · iOS and web**
+**Oct 2026 – Present · Part-time · US startup · Route planning for fuel and EV charging**
 
-- Redesigned the product concept and its core flows: route planning, station choice and station details.
-- Built working prototypes, for iOS in Xcode and for the web, and handed them off to development.
+- Redesigned how drivers plan a route, choose a stop and check station details. Built working iOS and web prototypes and handed them to the development team.
 
 ### Product Designer — Syno.art
-**May 2026 – Oct 2026 · contract, remote · art platform, Cyprus · desktop and mobile · public version on syno.art**
+**May 2026 – Oct 2026 · Contract · Art platform in Cyprus · Responsive web**
 
-- Brought the platform’s sections into one product model: one account for every role, one portfolio for profile and applications.
-- Scoped the launch: public sections first, then organization accounts with moderation rules agreed with the client.
-- Designed UX/UI from Art Map to organization accounts on a three-layer token system. Prototyped much of it in code.
+- Agreed with the client to let artists manage a venue from their own account. Artists could reuse portfolio work in an open call, and the jury would see the submitted version even after the artist edited the original.
+- Set the release order, starting with the public site and deferring the dashboards. Built a three-layer design token system, prototyped the flows in code and reviewed the implementation. The public site launched and the 2026 open call received over 50 applications.
 
-Cases: [Read the Syno case](syno.html "Art platform")
+Cases: [Art platform case study](syno.html "Art platform")
 
 ### Product Designer — Hooh
-**Feb 2025 – Mar 2026 · full-time, remote · iOS and web · team: PM, product owner, art director, developers**
+**Feb 2025 – Mar 2026 · Full-time · AI document assistant · iOS and web**
 
-- Designed and shipped the MVP of an AI document assistant: upload, layered summaries, chat and file organization.
-- Designed the trust model for an assistant that can be wrong: source citations on every claim, user-controlled document scope, stated uncertainty, the original always one tap away.
-- In six weeks, extended it into a ten-tool document workspace: Smart Fill (forms filled from the user’s own documents), signature, markup and versions. Prototyped in Xcode, handed off with the design system.
+- Designed and shipped the first release with the product manager, product owner, art director and developers. Users could start with a short overview, open a fuller summary or ask a question. The same reading pattern carried through to later features.
+- Designing for trust. Linked answers to their source, gave users control over which files the assistant could read and added a reminder to check the original document. Colleagues, developers and investors tried early versions with their own documents and gave feedback on the summaries.
+- Document workspace. In six weeks, designed a ten-tool workspace for tasks including filling a form from other documents, signing it and keeping track of versions. Prototyped interactions in Xcode and handed them off with the design system.
 
-Cases: [Read the MVP case](hooh.html "MVP"), [Read the workspace case](hooh-fill.html "Workspace")
+Cases: [AI assistant case study](hooh.html "AI assistant"), [Document workspace](hooh-fill.html "Document workspace")
 
 ### Product Designer — iTAB
-**May 2024 – Apr 2026 · part-time, remote · health e-commerce · mobile app and web**
+**May 2024 – Apr 2026 · Part-time · Health e-commerce · Web and mobile app**
 
-- Product design across the app and the website: homepage redesign, catalog, checkout flows and product card.
-- Designed a two-sided consultations service end to end: application, dashboard and schedule for specialists; catalog, booking and payment for clients. The web version launched.
-- Redesigned the supplement product card to cut drop-off in a high-trust category. Drop-off fell and add-to-cart rose at every redesigned step; the card became the catalog standard. Figures under NDA.
+- Specialist consultations. Worked with the product manager to bring consultations into the store. I designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.
+- Booking across time zones. Designed checkout to show the appointment in both the client’s and the specialist’s time zones. If a client travels, the booking shows the local time at their destination.
+- Product page redesign. A UX audit and competitor review showed that tapping “Add to cart” gave little feedback and an out-of-stock item was a dead end. I added quantity controls, restock alerts and alternatives. After launch, fewer shoppers dropped off and more added items to their carts. The team adopted the page across the catalog. Figures under NDA.
 
-Cases: [Read the consultations case](itab-specialists.html "Specialist consultations"), [Read the product card case](itab.html "Product card")
+Cases: [Consultation service](itab-specialists.html "Consultation service"), [Product page redesign](itab.html "Product page redesign")
 
 ### UX/UI Designer — Infomedia
-**May 2023 – Dec 2024 · full-time, remote · digital agency · communication products**
+**May 2023 – Dec 2024 · Full-time · Digital agency**
 
 - Designed web and mobile interfaces for a national rail operator (client under NDA).
 
 ### UX/UI Designer and Course Curator — Abramova School
-**2023 – 2024 · part-time, remote · online design school**
+**2023 – 2024 · Part-time**
 
-- Designed for the school and curated its mobile app design course: student project and portfolio reviews, feedback.
+- Designed for the school and mentored students in its mobile app design course through project critiques and portfolio reviews.
 
 ### UX/UI Designer — Freelance
 **Mar 2022 – 2024**
 
-- **Cryptomi** (2023–2024): crypto startup. Designed the MVP, turning dense financial workflows into clear screens.
-- **Ebda Agency** (2022–2023): Canadian agency. Designed landing pages for Webflow and client websites across the agency.
+- Designed the MVP for Cryptomi, a crypto startup, and websites for clients of Ebda Agency in Canada.
 
 ## Skills
 
-**AI products** — LLM assistants and conversational UI · layered model output · citations and provenance · context control · uncertainty and error states · human-in-the-loop correction
-**Design** — 0→1 products and MVPs · two-sided services · e-commerce · interaction design · information architecture
-**Design systems** — Token layers · component libraries · theming and dark mode · design QA
-**Research and delivery** — UX audit · competitor analysis · user interviews · usability testing · developer handoff · mentoring
-**Tools** — Figma (variables, auto-layout) · Claude Code and Codex: HTML and Xcode prototypes, Figma plugins for token audits
+**Product design** — User flows, information architecture, e-commerce checkout, UX audits, competitor analysis, user interviews and usability testing
+**Design systems and prototyping** — Figma variables and component libraries, design QA, HTML and Xcode prototypes, Claude Code and Codex, Figma plugins for token audits
 
 ## Education
 
-**2025** — **Pragmatica**, “Big Practice” UI design program
-**2022–2024** — **Uprock School**, certificate in product and UX/UI design
-**2019–2021** — **Syktyvkar State University**, Master's degree in Ecology
-**2012–2016** — **Ukhta State Technical University**, Bachelor's degree in Geodesy
+**2025** — Pragmatica, Big Practice UI design program
+**2022–2024** — Uprock School, certificate in product and UX/UI design
+**2019–2021** — Syktyvkar State University, Master’s in Ecology
+**2012–2016** — Ukhta State Technical University, Bachelor’s in Geodesy
 
 ## Languages
 
-Russian: native · English: B2 (professional working proficiency)
+Russian (native), English (B2).

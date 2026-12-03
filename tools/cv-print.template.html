@@ -5,20 +5,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Victoria Kukharenko — Product Designer — CV</title>
+<title>Victoria Kukharenko — Senior Product Designer — CV</title>
 <style>
   /* Print-first CV. Single column, real text, no icons, no layout tables —
      everything an ATS parser needs to extract cleanly, with the typography
-     doing the work instead of graphics. Content is sized to one A4 page. */
-  @page { size: A4; margin: 11mm 13mm; }
+     doing the work instead of graphics. Whole roles stay together when the CV spans two A4 pages. */
+  @page { size: A4; margin: 16mm 19mm; }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
 
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 9pt;
-    line-height: 1.3;
+    font-size: 11.5pt;
+    line-height: 1.4;
     color: #1a1a1a;
     -webkit-font-smoothing: antialiased;
     /* Helvetica Neue joins "ff" into one ligature glyph, and Chrome writes that
@@ -32,13 +32,13 @@
 
   /* ---- header ---- */
   .name {
-    font-size: 18pt;
+    font-size: 27pt;
     font-weight: 700;
     letter-spacing: -0.01em;
     margin: 0;
   }
   .role {
-    font-size: 9.6pt;
+    font-size: 14pt;
     font-weight: 500;
     color: #b4137f;
     margin: 1mm 0 0;
@@ -46,7 +46,7 @@
   .based {
     margin: 1.2mm 0 0;
     color: #4a4a4a;
-    font-size: 8.6pt;
+    font-size: 10pt;
   }
   header {
     display: flex;
@@ -57,7 +57,7 @@
   .contacts {
     margin: 0.6mm 0 0;
     color: #4a4a4a;
-    font-size: 8.6pt;
+    font-size: 10pt;
     line-height: 1.4;
     text-align: right;
   }
@@ -65,23 +65,21 @@
   .sep { color: #b0b0b0; padding: 0 1.5mm; }
 
   /* ---- sections ---- */
-  /* The vertical rhythm is set so the whole CV lands on one A4 page. Print lays
-     out taller than the screen preview does — measured, it needed ~8mm shaved —
-     so these margins carry about 3mm of slack. Add a role or a bullet and check
-     the render is still one page before shipping the PDF. */
   h2 {
-    font-size: 8pt;
+    font-size: 10pt;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.09em;
-    margin: 3.5mm 0 0;
+    margin: 4mm 0 0;
+    break-after: avoid;
   }
   h2 + * { margin-top: 1.5mm; }
 
   p { margin: 0; }
+  h2 + p a { color: #97345f; text-decoration: underline; }
 
   /* ---- roles ---- */
-  .role-block { margin-top: 2mm; page-break-inside: avoid; }
+  .role-block { margin-top: 3mm; break-inside: avoid; }
   .role-block:first-of-type { margin-top: 0; }
 
   .role-head {
@@ -93,12 +91,12 @@
   .role-title { font-weight: 700; }
   .role-dates {
     color: #4a4a4a;
-    font-size: 8.6pt;
+    font-size: 10pt;
     white-space: nowrap;
   }
   .role-meta {
     color: #6a6a6a;
-    font-size: 8.4pt;
+    font-size: 10pt;
     margin-top: 0.3mm;
   }
 
@@ -114,10 +112,12 @@
     text-underline-offset: 1.5pt;
   }
 
-  ul { margin: 1mm 0 0; padding-left: 3.8mm; }
-  li { margin-bottom: 0.45mm; }
+  ul { margin: 1mm 0 0; padding-left: 5.3mm; }
+  li { margin-bottom: 1.2mm; }
   li:last-child { margin-bottom: 0; }
   li::marker { color: #9a9a9a; }
+
+  .skills, .edu { break-inside: avoid; }
 
   .skills p { margin: 0 0 0.9mm; }
   .skills p:last-child { margin-bottom: 0; }
