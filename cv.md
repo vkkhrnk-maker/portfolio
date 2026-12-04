@@ -52,6 +52,7 @@ I design AI products and e-commerce for iOS and web, from first concept to relea
 ### Product Designer — Syno.art
 **May 2026 – Oct 2026 · Contract · Art platform in Cyprus · Responsive web**
 
+- Drove product decisions: brought them to the client with options and wrote the behavior spec. Proposed opening the artist registry to every artist, turning Syno into a portfolio platform, not just an open call tool.
 - Agreed with the client to let artists manage a venue from their own account. Artists could reuse portfolio work in an open call, and the jury would see the submitted version even after the artist edited the original.
 - Set the release order, starting with the public site and deferring the dashboards. Built a three-layer design token system, prototyped the flows in code and reviewed the implementation. The public site launched and the 2026 open call received over 50 applications.
 
