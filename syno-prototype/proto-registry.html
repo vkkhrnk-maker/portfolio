@@ -3024,7 +3024,8 @@
     transition: background 0.15s; break-inside: avoid; margin: 0 0 -1px -1px;
   }
   .work-card.selected { background: var(--bg-tab-primary); }
-  .work-card:hover { background: var(--bg-hover); }
+  /* hover only on real pointers and never over the selected fill: on touch a tap left :hover stuck and the picked work turned grey */
+  @media (hover: hover) { .work-card:not(.selected):hover { background: var(--bg-hover); } }
   .work-thumb { display: block; width: calc(100% - 24px); height: auto; margin: 12px 12px 0; background: var(--bg-hover); }
   /* mock: the aspect set mirrors what artists actually upload (in prod the work's
      own ratio drives this) — portrait 3:4 (canvas/scan), landscape 3:2 (camera),
