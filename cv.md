@@ -35,7 +35,7 @@ Email: vkkhrnk@gmail.com
 Telegram: @Victoria_UxUi
 Portfolio: https://victoriakukharenko.com/
 LinkedIn: https://www.linkedin.com/in/viktoria-kukharenko
-Focus: AI interfaces, SaaS and e-commerce
+Focus: AI products and e-commerce for iOS and web
 Headline: Senior Product Designer
 
 ## Summary
@@ -69,7 +69,7 @@ Cases: [AI assistant case study](hooh.html "AI assistant"), [Document workspace]
 ### Product Designer — iTAB
 **May 2024 – Apr 2026 · Part-time · Health e-commerce · Web and mobile app**
 
-- **Specialist consultations.** Worked with the product manager to bring consultations into the store. Designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.
+- **Specialist consultations.** Designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.
 - **Booking across time zones.** Designed checkout to show the appointment in both the client’s and the specialist’s time zones. If a client travels, the booking shows the local time at their destination.
 - **Product page redesign.** A UX audit and competitor review showed that tapping “Add to cart” gave little feedback and an out-of-stock item was a dead end. Added quantity controls, restock alerts and alternatives. After launch, fewer shoppers dropped off and more added items to their carts. The team adopted the page across the catalog. Figures under NDA.
 
