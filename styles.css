@@ -1298,6 +1298,7 @@ img {
    holding several short paragraphs (long intros read faster split up). */
 .case__intro p { margin: 0; }
 .case__intro p + p { margin-top: 14px; }
+.case__intro a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .case__intro {
   margin: 0;
   font-family: var(--font-body);
