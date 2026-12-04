@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg: #f0f0f0; --text: #2d3036; --muted: rgba(0, 0, 0, 0.62); --line: rgba(0, 0, 0, 0.12);
+      --accent: #bb35d0; --surface: #ffffff;
+      --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark; --bg: #131316; --text: #ececee; --muted: rgba(255, 255, 255, 0.66);
+        --line: rgba(255, 255, 255, 0.14); --accent: #a72cc0; --surface: #1d1d22;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font: 17px/1.55 'Helvetica Neue', Arial, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: var(--s-48) var(--s-16); }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin-bottom: var(--s-8); }
+    .meta { color: var(--muted); font-size: 15px; margin-bottom: var(--s-32); }
+    h2 { font-size: 19px; margin: var(--s-32) 0 var(--s-8); }
+    p, li { margin-bottom: var(--s-8); }
+    ul { padding-left: var(--s-24); margin-bottom: var(--s-16); }
+    a { color: var(--accent); }
+  </style>
+  <title>job-bot data deletion · Victoria Kukharenko</title>
+</head>
+<body>
+<main>
+  <h1>Delete your job-bot data</h1>
+  <p class="meta">job-bot is a personal tool. See the <a href="/privacy-jobbot.html">privacy policy</a>.</p>
+
+  <h2>Remove the app's access</h2>
+  <p>Open Threads → Settings → Account → Website permissions → Active, choose job-bot and remove it. The app can no longer search on your behalf.</p>
+
+  <h2>Delete stored posts</h2>
+  <p>If a post you wrote was found by the app and you want it removed from its local storage, email <a href="mailto:vkkhrnk@gmail.com?subject=job-bot%20data%20deletion">vkkhrnk@gmail.com</a> with your Threads username. The data is deleted within 7 days and you get a confirmation.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg: #f0f0f0; --text: #2d3036; --muted: rgba(0, 0, 0, 0.62); --line: rgba(0, 0, 0, 0.12);
+      --accent: #bb35d0; --surface: #ffffff;
+      --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark; --bg: #131316; --text: #ececee; --muted: rgba(255, 255, 255, 0.66);
+        --line: rgba(255, 255, 255, 0.14); --accent: #a72cc0; --surface: #1d1d22;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font: 17px/1.55 'Helvetica Neue', Arial, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: var(--s-48) var(--s-16); }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin-bottom: var(--s-8); }
+    .meta { color: var(--muted); font-size: 15px; margin-bottom: var(--s-32); }
+    h2 { font-size: 19px; margin: var(--s-32) 0 var(--s-8); }
+    p, li { margin-bottom: var(--s-8); }
+    ul { padding-left: var(--s-24); margin-bottom: var(--s-16); }
+    a { color: var(--accent); }
+  </style>
+  <title>job-bot privacy policy · Victoria Kukharenko</title>
+</head>
+<body>
+<main>
+  <h1>job-bot privacy policy</h1>
+  <p class="meta">Last updated: December 4, 2026</p>
+
+  <p>job-bot is a personal tool made and used by Victoria Kukharenko, a product designer. It finds public job posts for product and UX/UI designers and sends them to her private Telegram chat. It is not offered to other people.</p>
+
+  <h2>What data the app uses</h2>
+  <ul>
+    <li>Your Threads user ID and username, to confirm who signed in.</li>
+    <li>Public Threads posts returned by keyword search, such as «hiring product designer»: post text, author username, link and time.</li>
+  </ul>
+  <p>The app does not read private messages, does not post, reply or like anything, and does not collect contacts or followers.</p>
+
+  <h2>How the data is used</h2>
+  <p>Posts that look like job openings are compared with Victoria's professional profile to decide whether to show them to her. The post text is sent to Anthropic's Claude API for this check. Anthropic processes it under its <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> and does not use API data to train its models.</p>
+
+  <h2>Where the data is stored</h2>
+  <p>Everything is stored locally on Victoria's computer. The access token is kept in a file only her macOS user can read. The data is not sold, shared or published.</p>
+
+  <h2>How long the data is kept</h2>
+  <p>Found posts are kept so the same post is not shown twice. You can ask to delete them at any time, see below.</p>
+
+  <h2>Deleting your data</h2>
+  <p>To remove the app's access, open Threads → Settings → Account → Website permissions and remove job-bot. To delete posts the app has stored, follow the <a href="/jobbot-data-deletion.html">data deletion instructions</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Victoria Kukharenko · <a href="mailto:vkkhrnk@gmail.com">vkkhrnk@gmail.com</a></p>
+</main>
+</body>
+</html>
