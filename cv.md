@@ -40,7 +40,7 @@ Headline: Senior Product Designer
 
 ## Summary
 
-I’ve spent 4+ years designing for web and mobile. At iTAB, I designed a [consultation service](itab-specialists.html) where specialists offer appointments and customers book and pay. At Hooh, I helped launch an AI document assistant on iOS and web. I prototype in Xcode and HTML.
+I design AI products and e-commerce for iOS and web, from first concept to release. I prototype in Xcode and HTML.
 
 ## Experience
 
@@ -61,17 +61,17 @@ Cases: [Art platform case study](syno.html "Art platform")
 **Feb 2025 – Mar 2026 · Full-time · AI document assistant · iOS and web**
 
 - Designed and shipped the first release with the product manager, product owner, art director and developers. Users could start with a short overview, open a fuller summary or ask a question. The same reading pattern carried through to later features.
-- Designing for trust. Linked answers to their source, gave users control over which files the assistant could read and added a reminder to check the original document. Colleagues, developers and investors tried early versions with their own documents and gave feedback on the summaries.
-- Document workspace. In six weeks, designed a ten-tool workspace for tasks including filling a form from other documents, signing it and keeping track of versions. Prototyped interactions in Xcode and handed them off with the design system.
+- **Designing for trust.** Linked answers to their source, showed when the assistant was unsure, gave users control over which files it could read and added a reminder to check the original document.
+- **Document workspace.** In six weeks, designed a ten-tool workspace for tasks including filling a form from other documents, signing it and keeping track of versions. Prototyped interactions in Xcode and handed them off with the design system.
 
 Cases: [AI assistant case study](hooh.html "AI assistant"), [Document workspace](hooh-fill.html "Document workspace")
 
 ### Product Designer — iTAB
 **May 2024 – Apr 2026 · Part-time · Health e-commerce · Web and mobile app**
 
-- Specialist consultations. Worked with the product manager to bring consultations into the store. I designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.
-- Booking across time zones. Designed checkout to show the appointment in both the client’s and the specialist’s time zones. If a client travels, the booking shows the local time at their destination.
-- Product page redesign. A UX audit and competitor review showed that tapping “Add to cart” gave little feedback and an out-of-stock item was a dead end. I added quantity controls, restock alerts and alternatives. After launch, fewer shoppers dropped off and more added items to their carts. The team adopted the page across the catalog. Figures under NDA.
+- **Specialist consultations.** Worked with the product manager to bring consultations into the store. Designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.
+- **Booking across time zones.** Designed checkout to show the appointment in both the client’s and the specialist’s time zones. If a client travels, the booking shows the local time at their destination.
+- **Product page redesign.** A UX audit and competitor review showed that tapping “Add to cart” gave little feedback and an out-of-stock item was a dead end. Added quantity controls, restock alerts and alternatives. After launch, fewer shoppers dropped off and more added items to their carts. The team adopted the page across the catalog. Figures under NDA.
 
 Cases: [Consultation service](itab-specialists.html "Consultation service"), [Product page redesign](itab.html "Product page redesign")
 
@@ -92,6 +92,7 @@ Cases: [Consultation service](itab-specialists.html "Consultation service"), [Pr
 
 ## Skills
 
+**AI products** — Conversational UI, layered summaries, source citations, context control, uncertainty and error states
 **Product design** — User flows, information architecture, e-commerce checkout, UX audits, competitor analysis, user interviews and usability testing
 **Design systems and prototyping** — Figma variables and component libraries, design QA, HTML and Xcode prototypes, Claude Code and Codex, Figma plugins for token audits
 
