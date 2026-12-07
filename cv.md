@@ -30,7 +30,7 @@
 # Victoria Kukharenko
 ## Senior Product Designer
 
-Based: Remote · UTC+2
+Based: Hurghada, Egypt · Remote · UTC+2/+3
 Email: vkkhrnk@gmail.com
 Telegram: @Victoria_UxUi
 Portfolio: https://victoriakukharenko.com/
@@ -47,7 +47,7 @@ I design AI products and e-commerce for iOS and web, from first concept to relea
 ### Senior Product Designer — WorthStop
 **Oct 2026 – Present · Part-time · US startup · Route planning for fuel and EV charging**
 
-- Redesigned how drivers plan a route, choose a stop and check station details. Built working iOS and web prototypes and handed them to the development team.
+- Reworked the product concept and its core flows: route planning, stop choice and station details. Built working iOS and web prototypes and handed them to the development team. Now designing new flows with the team.
 
 ### Product Designer — Syno.art
 **May 2026 – Oct 2026 · Contract · Art platform in Cyprus · Responsive web**
@@ -70,8 +70,8 @@ Cases: [AI assistant case study](hooh.html "AI assistant"), [Document workspace]
 ### Product Designer — iTAB
 **May 2024 – Apr 2026 · Part-time · Health e-commerce · Web and mobile app**
 
-- **Specialist consultations.** Designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. The web service launched using the store’s existing accounts and checkout.
-- **Booking across time zones.** Designed checkout to show the appointment in both the client’s and the specialist’s time zones. If a client travels, the booking shows the local time at their destination.
+- Product design across the app and the website: homepage redesign, catalog, checkout flows, product card and many smaller features.
+- **Specialist consultations.** Designed how specialists get listed and manage their schedules, and how clients choose a specialist, book a slot and pay. Checkout shows the appointment in both the client’s and the specialist’s time zones. The web service launched using the store’s existing accounts and checkout.
 - **Product page redesign.** A UX audit and competitor review showed that tapping “Add to cart” gave little feedback and an out-of-stock item was a dead end. Added quantity controls, restock alerts and alternatives. After launch, fewer shoppers dropped off and more added items to their carts. The team adopted the page across the catalog. Figures under NDA.
 
 Cases: [Consultation service](itab-specialists.html "Consultation service"), [Product page redesign](itab.html "Product page redesign")
@@ -106,4 +106,4 @@ Cases: [Consultation service](itab-specialists.html "Consultation service"), [Pr
 
 ## Languages
 
-Russian (native), English (B2).
+Russian (native), English (B2, professional working proficiency).
