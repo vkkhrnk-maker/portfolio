@@ -188,3 +188,15 @@
 @media (max-width:640px) and (orientation:portrait) {
   html.syno-zoom-wide .lightbox .lightbox__img:not([hidden]) { flex:none; width:min(calc(100dvh - 32px), calc((100vw - 32px) * 1.6)); max-width:none; height:auto; max-height:none; transform:rotate(90deg); }
 }
+/* Вводка в две колонки, как текст разделов: две первые мысли слева, продуктовые решения справа (её правка, 9 декабря 2026). */
+@media(min-width:1024px) {
+  .case-page--syno-proto .case__intro { display:grid; max-width:none; width:100%; grid-template-columns:repeat(2,minmax(0,68ch)); grid-template-rows:auto 1fr; justify-content:start; gap:14px 24px; align-items:start; }
+  .case-page--syno-proto .case__intro p + p { margin-top:0; }
+  .case-page--syno-proto .case__intro { grid-template-rows:auto auto 1fr; }
+  .case-page--syno-proto .case__intro p:nth-child(3) { grid-column:2; grid-row:1 / span 3; }
+  .case-page--syno-proto .case__intro .syno-team-credit--wide { grid-column:1; grid-row:3; margin-top:6px; }
+}
+/* Подпись про айдентику: с 641 стоит внутри вводки, под левой колонкой; на телефоне остаётся под обложкой, как было. */
+@media(max-width:1023px) { .case-page--syno-proto .case__intro .syno-team-credit--wide { margin:20px 0 0; } }
+@media(min-width:641px) { .case-page--syno-proto .syno-team-credit--narrow { display:none; } }
+@media(max-width:640px) { .case-page--syno-proto .syno-team-credit--wide { display:none; } .case-page--syno-proto .syno-team-credit--narrow { order:4; } }
