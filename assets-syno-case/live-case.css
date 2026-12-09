@@ -127,7 +127,9 @@
   .syno-text-cols:has(> :nth-child(3)) { grid-template-rows:auto 1fr; }
   .syno-text-cols .case__section-body { grid-column:2; max-width:none; margin:0; }
   .syno-text-cols .case__section-body:first-child { grid-column:1; }
-  .syno-text-cols .case__section-body:first-child:nth-last-child(3) { grid-row:1 / span 2; }
+  /* Три абзаца читаются по порядку: первые два слева, третий справа (её правило, 9 декабря 2026). */
+  .syno-text-cols .case__section-body:nth-child(2):nth-last-child(2) { grid-column:1; grid-row:2; }
+  .syno-text-cols .case__section-body:nth-child(3):last-child { grid-row:1 / span 2; }
 }
 /* В сценариях с формой пауза стоит над футером: в углу кадра лежат Save work, Next и Publish. */
 :is(#case-editor, #case-event-authoring) .syno-flow-film .syno-film-toggle, .syno-apply-desktop .syno-film-toggle { bottom:72px; }
