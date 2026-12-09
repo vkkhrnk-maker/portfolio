@@ -37,14 +37,16 @@ RU_SRC = os.path.join(ROOT, "cv.ru.md")
 RU_PAGE_OUT = os.path.join(ROOT, "ru", "cv.html")
 RU_PAGE_TPL = os.path.join(ROOT, "tools", "cv-page.ru.template.html")
 
-KNOWN_SECTIONS = {"Summary", "Experience", "Skills", "Education", "Languages"}
+KNOWN_SECTIONS = {"Summary", "Experience", "Skills", "Mentoring", "Education", "Languages"}
 
 # Section names in the source are structure, not display text. These are what
 # the reader actually sees.
 LABELS = {
-    "en": {"experience": "Experience", "skills": "Skills", "education": "Education",
+    "en": {"experience": "Experience", "skills": "Skills", "mentoring": "Mentoring",
+           "education": "Education",
            "download": "Download PDF", "prefix": ""},
-    "ru": {"experience": "Опыт", "skills": "Навыки", "education": "Образование",
+    "ru": {"experience": "Опыт", "skills": "Навыки", "mentoring": "Менторство",
+           "education": "Образование",
            "download": "Скачать PDF — на английском", "prefix": "../"},
 }
 
@@ -66,7 +68,7 @@ def fail(lineno, line, expected):
 def parse(text):
     """cv.md -> a dict of plain data. No HTML here; renderers do that."""
     doc = {"name": "", "role": "", "meta": {}, "summary": "",
-           "experience": [], "skills": [], "education": [],
+           "experience": [], "skills": [], "mentoring": [], "education": [],
            "languages": ""}
     section = None
     role = None
@@ -129,7 +131,7 @@ def parse(text):
                     fail(lineno, line, "a Cases: line needs at least one [label](url)")
             else:
                 fail(lineno, line, "expected **dates · meta**, a '- bullet', or a 'Cases:' line")
-        elif section in ("Skills", "Education"):
+        elif section in ("Skills", "Mentoring", "Education"):
             m = re.match(r"^\*\*(.+?)\*\*\s+—\s+(.+)$", line)
             if not m:
                 fail(lineno, line, "expected '**Label** — body'")
@@ -244,7 +246,10 @@ def page_body(doc, lang="en"):
     a('      </section>')
 
     for key, heading, anchor in (("skills", L["skills"], "cv-skills"),
+                                 ("mentoring", L["mentoring"], "cv-mentoring"),
                                  ("education", L["education"], "cv-education")):
+        if not doc[key]:
+            continue
         a('')
         a(f'      <section class="cv__section" aria-labelledby="{anchor}">')
         a(f'        <h2 class="cv__section-title" id="{anchor}">{heading}</h2>')
@@ -324,11 +329,19 @@ def print_body(doc):
         a(f'    <p><b>{inline(row["label"])}:</b> {inline(row["body"])}</p>')
     a('  </div>')
     a('')
+    if doc["mentoring"]:
+        a('')
+        a('  <h2>Mentoring</h2>')
+        a('  <div class="skills">')
+        for row in doc["mentoring"]:
+            a(f'    <p><b>{inline(row["label"])}:</b> {inline(row["body"])}</p>')
+        a('  </div>')
+    a('')
     a('  <h2>Education</h2>')
-    a('  <div class="edu">')
+    a('  <div class="skills">')
     for row in doc["education"]:
-        # The page puts years in their own column; the sheet reads them inline.
-        a(f'    <p>{inline(row["body"])}. {inline(row["label"])}.</p>')
+        # Rows are "Design", "University": the label leads, as in Skills.
+        a(f'    <p><b>{inline(row["label"])}:</b> {inline(row["body"])}</p>')
     a('  </div>')
     a('')
     a('  <h2>Languages</h2>')
