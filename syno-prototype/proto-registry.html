@@ -9790,6 +9790,11 @@
     border-right: 0;
   }
   #home-collection-sec .home-col-rail > .saved-card:first-child { border-left: 0; }
+  /* Линия под вкладками уже есть у полосы управления: вторая у рельса давала двойную. Последняя
+     карточка закрыта линией справа, чтобы и одна стояла в своей ячейке; это тень, а не рамка:
+     у рельса, прокрученного до конца, она уходит за край и не удваивает рамку страницы (9 декабря 2026). */
+  body:not(.mobile-mode) #home-collection-sec .home-col-rail { border-top: 0; }
+  body:not(.mobile-mode) #home-collection-sec .home-col-rail > .saved-card:last-child { box-shadow: 1px 0 0 var(--stroke-primary); }
   /* Дорожка прокрутки: тот же чёрный индикатор, что у рельсов главной. */
   #home-collection-sec .home-col-scroll {
     height: 8px;
