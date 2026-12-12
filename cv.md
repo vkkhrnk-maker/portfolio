@@ -30,18 +30,18 @@
 -->
 
 # Victoria Kukharenko
-## Product Designer · AI, Mobile & Web
+## Senior Product Designer · AI Products & Interaction Design
 
 Based: Remote · UTC+2/+3
 Email: vkkhrnk@gmail.com
 Telegram: @Victoria_UxUi
 Portfolio: https://victoriakukharenko.com/
 LinkedIn: https://www.linkedin.com/in/viktoria-kukharenko
-Headline: Product designer for AI, mobile and web
+Headline: Senior product designer for AI products and interaction design
 
 ## Summary
 
-Product Designer with 5 years of experience shipping end-to-end 0→1 products across iOS, Android, web, and desktop in Agile/Scrum teams. Focused on AI, HealthTech, E-Commerce, and Mobility — skilled in Human-AI interaction, design systems, and Xcode/HTML prototyping.
+Senior Product Designer with 5 years of experience shipping end-to-end 0→1 products across iOS, Android, web, and desktop in Agile/Scrum teams. Focused on AI, HealthTech, E-Commerce, and Mobility. Skilled in Human-AI interaction, design systems, and Xcode/HTML prototyping.
 
 ## Experience
 
@@ -55,27 +55,27 @@ Product Designer with 5 years of experience shipping end-to-end 0→1 products a
 ### Product Designer — Syno
 **Apr 2026 – Oct 2026 · Contract · Art platform (Cyprus) · Responsive web & desktop**
 
-- Shaped product strategy and feature prioritization — unifying the account architecture to expand an open-call tool into an artist portfolio platform.
+- Shaped product strategy and feature prioritization, unifying the account architecture to expand an open-call tool into an artist portfolio platform.
 - Aligned stakeholders on requirements and a phased release strategy, shipping the public platform first and deferring dashboards.
-- Designed core flows (Art Map, profiles, submissions) on a 3-layer token system, prototyped in code, and led design QA — generating 50+ open-call applications.
+- Designed core flows (Art Map, profiles, submissions) on a 3-layer token system, prototyped in code, and led design QA, generating 50+ open-call applications.
 
 Cases: [Case study](syno.html "Case study")
 
 ### Product Designer — Hooh
 **Feb 2025 – Mar 2026 · AI & Productivity · Document assistant · iOS, web & desktop**
 
-- **0→1 MVP:** Designed and shipped the first release alongside PM and engineering teams, establishing product strategy and multi-role workflows.
-- **Designing for Trust:** Built an AI response verification and trust model — source citations on every claim, uncertainty states, context control, and 1-tap access to original documents.
-- **Document Workspace:** Designed a 10-tool workspace in 6 weeks (Smart Fill, signatures, markup, versioning); prototyped interactions in Xcode with full design-system handoff.
+- Designed and shipped the first release alongside PM and engineering teams, establishing product strategy and multi-role workflows.
+- Built an AI response verification and trust model: source citations on every claim, uncertainty states, context control, and 1-tap access to original documents.
+- Designed a 10-tool workspace in 6 weeks (Smart Fill, signatures, markup, versioning) and prototyped interactions in Xcode with full design-system handoff.
 
 Cases: [MVP case](hooh.html "MVP case"), [Workspace case](hooh-fill.html "Workspace case")
 
 ### Product Designer — iTAB
 **May 2023 – Feb 2025 · HealthTech & E-Commerce · Web, desktop & mobile app**
 
-- **End-to-End E-Commerce:** Led product design across app and web — redesigning homepage, catalog navigation, checkout flows, and product cards.
-- **Two-Sided Consultations:** Designed specialist onboarding, schedule, and dashboard alongside client booking and dual-timezone checkout (shipped on web).
-- **Product Card Redesign:** Ran UX audit and competitor analysis; added quantity controls, restock alerts, and alternatives — cutting drop-offs, lifting add-to-cart, and scaling across the catalog.
+- Led product design across app and web: redesigning homepage, catalog navigation, checkout flows, and product cards.
+- Designed specialist onboarding, schedule, and dashboard alongside client booking and dual-timezone checkout (shipped on web).
+- Ran UX audit and competitor analysis; added quantity controls, restock alerts, and alternatives, cutting drop-offs, lifting add-to-cart, and scaling across the catalog.
 
 Cases: [Consultations case](itab-specialists.html "Consultations case"), [Product card case](itab.html "Product card case")
 
