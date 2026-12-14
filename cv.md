@@ -41,7 +41,7 @@ Headline: Senior product designer for AI products and interaction design
 
 ## Summary
 
-Senior Product Designer with 5 years of experience shipping end-to-end 0→1 products across iOS, Android, web, and desktop in Agile/Scrum teams. Focused on AI, HealthTech, E-Commerce, and Mobility. Skilled in Human-AI interaction, design systems, and Xcode/HTML prototyping.
+Senior Product Designer with 4+ years of experience shipping end-to-end 0→1 products across iOS, Android, web, and desktop in Agile/Scrum teams. Focused on AI, HealthTech, E-Commerce, and Mobility. Skilled in Human-AI interaction, design systems, and Xcode/HTML prototyping.
 
 ## Experience
 
@@ -74,7 +74,7 @@ Cases: [MVP case](hooh.html "MVP case"), [Workspace case](hooh-fill.html "Worksp
 **May 2023 – Feb 2025 · HealthTech & E-Commerce · Web, desktop & mobile app**
 
 - Led product design across app and web: redesigning homepage, catalog navigation, checkout flows, and product cards.
-- Designed specialist onboarding, schedule, and dashboard alongside client booking and dual-timezone checkout (shipped on web).
+- Designed specialist onboarding, schedule, and dashboard alongside client booking and dual-timezone checkout.
 - Ran UX audit and competitor analysis; added quantity controls, restock alerts, and alternatives, cutting drop-offs, lifting add-to-cart, and scaling across the catalog.
 
 Cases: [Consultations case](itab-specialists.html "Consultations case"), [Product card case](itab.html "Product card case")
