@@ -1,12 +1,16 @@
-/* Cookie consent, and the gate in front of Clarity.
+/* Cookie consent, and the mode Clarity runs in.
 
    The site's own counter (Cloudflare) is cookieless: it counts everyone
-   without asking and needs no permission. Clarity is the opposite — it
-   records how a page is actually used, which takes cookies, which takes
-   consent. So nothing here loads Clarity until a visitor says yes.
+   without asking and needs no permission. Clarity records how a page is
+   actually used. It has two modes. Without an answer it runs in its
+   no-consent mode: no cookies, a fresh id on every page view, so the pages
+   of one visit cannot be joined into one recording. With consent it keeps
+   a cookie and follows the visit from page to page. Clarity therefore starts
+   on the first page either way, and this plate asks for the cookies that
+   join the pages (19 Dec 2026; before that nothing ran until a yes).
 
    The build injects window.__clarityId, and only into the published site.
-   Pages opened from disk have no id, so no banner appears and no session
+   Pages opened from disk have no id, so no plate appears and no session
    is recorded while the site is being worked on — the same reason the
    Cloudflare beacon is injected at build time rather than kept in source. */
 (function () {
@@ -16,35 +20,29 @@
   var KEY = 'consent';
   var ru = (document.documentElement.lang || '').toLowerCase().indexOf('ru') === 0;
 
-  /* Written dry on purpose. Everywhere else the site speaks in the first
-     person, but here a visitor is being asked for permission rather than
-     told about the work, and charm in that position reads as an attempt to
-     charm them into yes. "Can record" and not "records": before consent
-     nothing has been recorded, and the notice has to say what is true at
-     the moment it is read. */
+  /* One line, in the first person like the rest of the site: the plate
+     names what the cookies are for and nothing else. */
   var TEXT = ru ? {
-    body: 'Сайт может записывать, как читают страницы: прокрутку и ' +
-          'нажатия. Для этого нужны куки',
+    body: 'Куки помогают мне понять, как вы смотрите мои работы',
     yes: 'Разрешить',
     no: 'Не надо',
     link: 'Куки'
   } : {
-    body: 'This site can record how pages are read — scrolling and ' +
-          'clicks. That needs cookies',
+    body: 'Cookies help me understand how you explore my work',
     yes: 'Allow',
     no: 'No thanks',
     link: 'Cookies'
   };
 
   var saved = read();
-  if (saved === 'granted') startClarity();
+  startClarity(saved === 'granted');
   addFooterLink();
-  if (!saved) showBanner();
+  if (!saved) showAfterFirstScroll();
 
   /* localStorage throws outright in some privacy modes, so every touch is
      wrapped. A visitor whose browser refuses to remember the answer is
-     asked again next time — annoying, but the alternative is recording
-     someone who never agreed. */
+     asked again next time — annoying, but the alternative is keeping a
+     cookie for someone who never agreed. */
   function read() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
   }
@@ -53,12 +51,11 @@
     try { localStorage.setItem(KEY, value); } catch (e) {}
   }
 
-  /* Once per page: answering "yes" again from the footer link used to load
-     the tag a second time. The consent call tells Clarity the visitor said
-     yes to analytics storage, so it keeps its cookies rather than running
-     as if no answer had been given. */
+  /* Once per page. The consent call goes in right behind the tag, before
+     it has loaded: the snippet queues calls until then, so Clarity knows the
+     answer before it could set a cookie. */
   var clarityStarted = false;
-  function startClarity() {
+  function startClarity(granted) {
     if (clarityStarted) return;
     clarityStarted = true;
     (function (c, l, a, r, i, t, y) {
@@ -68,16 +65,41 @@
       y = l.getElementsByTagName(r)[0];
       y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', id);
-    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    tellConsent(granted);
 
-    /* Clarity takes its referrer from the page it starts on, often a page
-       or two into the visit, after the answer. visit-source.js keeps where
-       the visit began; it goes in as the "source" tag, which the dashboard
-       can filter by. */
+    /* Clarity takes its referrer from the page it starts on. visit-source.js
+       keeps where the visit began; it goes in as the "source" tag, which the
+       dashboard can filter by. */
     try {
       var source = sessionStorage.getItem('visit-source');
       if (source) window.clarity('set', 'source', source);
     } catch (e) {}
+  }
+
+  function tellConsent(granted) {
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: granted ? 'granted' : 'denied' });
+  }
+
+  /* The plate waits for the first scroll. Pinned to the foot of the screen,
+     it used to open over the name on the homepage cover and over the first
+     lines of every case; once the visitor has moved half a screen down they
+     have seen what they came for, and the plate lands under content they
+     have already read. A page restored mid-scroll is already past, so it
+     asks at once. Nothing is lost by waiting: Clarity runs without cookies
+     meanwhile. */
+  function showAfterFirstScroll() {
+    if (past()) { showBanner(); return; }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    function onScroll() {
+      if (!past()) return;
+      window.removeEventListener('scroll', onScroll);
+      if (!read() && !document.querySelector('.consent')) showBanner();
+    }
+
+    function past() {
+      return (window.scrollY || window.pageYOffset || 0) > window.innerHeight / 2;
+    }
   }
 
   function showBanner() {
@@ -115,16 +137,18 @@
     write(choice);
     if (box) box.remove();
 
-    /* Changing an earlier answer needs the page rebuilt, not patched:
-       Clarity, once started, cannot be called back. Going from yes to no
-       therefore drops its cookies and reloads. A first answer needs none
-       of that — nothing has run yet. */
+    /* A first answer is passed to the running tag: on a yes Clarity sets
+       its cookie and follows the visit from here. Changing an earlier
+       answer needs the page rebuilt, not patched: going from yes to no
+       drops the cookies and reloads, so the page starts over in the
+       no-consent mode; going from no to yes reloads so the visit is joined
+       from a clean page. */
     if (had && had !== choice) {
       if (choice === 'denied') forgetClarityCookies();
       location.reload();
       return;
     }
-    if (choice === 'granted') startClarity();
+    if (!had) tellConsent(choice === 'granted');
   }
 
   /* Clarity writes _clck/_clsk on the parent domain (.victoriakukharenko.com),

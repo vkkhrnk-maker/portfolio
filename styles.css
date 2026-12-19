@@ -6663,15 +6663,15 @@ video.case__itab-board-desktop,
 }
 
 /* ===== Cookie consent =====
-   Cloudflare's counter asks nothing and needs no permission; Clarity
-   records the session and therefore does. This plate is the ask. It sits
-   low and narrow so it reads as a footnote rather than a gate — though on
-   a phone the cover fills the screen and the plate lands over the intro
-   line until it is answered. That is the price of asking at all, and one
-   tap ends it.
+   Cloudflare's counter asks nothing and needs no permission; Clarity runs
+   without cookies until asked, and this plate asks for the cookies that
+   join one visit's pages (consent.js). It opens after the first scroll, so
+   it never lands on the name of the cover or the first lines of a case.
 
-   It sits in the bottom-right corner rather than the middle: centred, it
-   lands on the headline of every page it opens over. */
+   A capsule, not a card (19 Dec 2026): one line of text and the two pills
+   in a row on a desktop, the text over the pills on a phone, where it takes
+   an eighth of the screen instead of a quarter. Bottom-right rather than
+   centred: centred, it would sit on the headline of whatever is below. */
 
 .consent {
   position: fixed;
@@ -6679,14 +6679,16 @@ video.case__itab-board-desktop,
   bottom: var(--space-16);
   z-index: 95;
   box-sizing: border-box;
-  width: min(560px, calc(100vw - 32px));
-  padding: var(--space-20) var(--space-24);
+  max-width: calc(100vw - 32px);
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-24);
   display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  border-radius: 26px;
+  align-items: center;
+  gap: var(--space-24);
+  /* Half the height of the row (40px pills + 12px either side), so the bar
+     is a capsule like the pills inside it. */
+  border-radius: 32px;
   /* Same glass as the menu drawer, not the greeting bubble: the bubble's
-     0.55 tint carries two words, this carries a paragraph that has to stay
+     0.55 tint carries two words, this carries a sentence that has to stay
      readable over a case page full of screenshots. The hairline is the
      bubble's — a small floating object needs an edge, a full-width sheet
      does not. */
@@ -6717,6 +6719,7 @@ video.case__itab-board-desktop,
 
 .consent__text {
   margin: 0;
+  min-width: 0;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -6727,19 +6730,17 @@ video.case__itab-board-desktop,
 /* Two equal pills read as a pair of options; left-aligned ones read as a
    primary action with an afterthought next to it. */
 .consent__row {
+  flex: none;
   display: flex;
   gap: var(--space-8);
 }
 
 .consent__row .btn {
-  /* The equal padding is what makes them equal, not the flex:1 on its own.
-     These are border-box, and a flex-basis of 0 on a border-box item floors
-     at padding + border — so the dark pill's roomier 24px and the light
-     one's 16px came out as a 16px difference in a pair meant to read as
-     two equal options. min-width:0 for the same reason on the text side. */
-  flex: 1;
+  /* The equal padding is what makes them equal: the dark pill's roomier
+     24px and the light one's 16px came out as a pair that read as a main
+     action and an afterthought. */
   min-width: 0;
-  padding-inline: var(--space-24);
+  padding-inline: var(--space-20);
 }
 
 /* .btn was written for links, so it never had to cancel anything: an <a>
@@ -6777,8 +6778,21 @@ video.case__itab-board-desktop,
 
 @media (max-width: 640px) {
   .consent {
+    left: var(--space-16);
     /* Clear of the iOS home indicator, which otherwise sits on the plate. */
     bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-20);
+    border-radius: 24px;
+  }
+
+  .consent__row .btn {
+    /* Border-box pills with a flex-basis of 0 floor at their padding, so
+       the equal padding above is what keeps the pair equal here too. */
+    flex: 1;
   }
 }
 

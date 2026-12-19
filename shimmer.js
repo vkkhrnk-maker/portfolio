@@ -70,6 +70,7 @@
   const connection = navigator.connection || {};
   const sparing = connection.saveData || /(^|-)2g$/.test(connection.effectiveType || '');
   if (eager.length && !reducedMotion && !sparing) {
+    const warmed = eager.slice();
     const next = () => {
       const video = eager.shift();
       if (!video) return;
@@ -91,6 +92,26 @@
     };
     if (document.readyState === 'complete') next();
     else window.addEventListener('load', next, { once: true });
+
+    /* A warmed-up film plays off screen, because Safari fetches a film only
+       when it is playing; left alone it would be half-way through its loop
+       by the time the visitor scrolls to it. So each film goes back to its
+       first frame as its card comes into view: the visitor meets the film at
+       its beginning, not in the middle (her wish, 19 Dec 2026). The same
+       after the card has been out of view for a while; a card nudged a few
+       pixels off the screen and back keeps playing. */
+    const leftAt = new Map();
+    const arrive = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (!entry.isIntersecting) { leftAt.set(video, performance.now()); return; }
+        const away = !leftAt.has(video) || performance.now() - leftAt.get(video) > 1500;
+        if (away && video.currentTime > 0.25) {
+          try { video.currentTime = 0; } catch (error) {}
+        }
+      });
+    }, { threshold: 0.01 });
+    warmed.forEach((video) => arrive.observe(video));
   }
 })();
 
