@@ -6,6 +6,10 @@
   if (!videos.length) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Phones take the lighter copy of a film where one is offered: a card 350px
+     wide has no use for a 1280px film, and the weight is what the visitor
+     waits for. */
+  const narrow = window.matchMedia('(max-width: 700px)');
   /* A poster is the video's first frame, often a blank or loading screen.
      Under reduced motion it is all the visitor gets, so a video may name a
      finished screen to stand in its place. */
@@ -16,7 +20,7 @@
     });
   }
   const hydrate = (video) => {
-    const src = video.dataset.src;
+    const src = (narrow.matches && video.dataset.srcNarrow) || video.dataset.src;
     if (!src) return;
     /* The autoplay attribute starts playback on its own once a source is
        attached, so skipping play() alone did nothing for reduced motion:
@@ -24,6 +28,7 @@
     if (reducedMotion) video.removeAttribute('autoplay');
     video.src = src;
     video.removeAttribute('data-src');
+    video.removeAttribute('data-src-narrow');
     video.load();
     if (video.autoplay && !reducedMotion) {
       const playback = video.play();
@@ -49,6 +54,44 @@
   }, { rootMargin: '160px 0px', threshold: 0.01 });
 
   videos.forEach((video) => observer.observe(video));
+
+  /* The homepage opens on the cover, and its card films start a screen below.
+     Fetched only when a card is 160px away, a film downloads while the visitor
+     is already looking at its poster, and Safari starts a film only once it
+     holds the whole file, so the poster hung for seconds on a phone (19 Dec
+     2026). Films marked data-eager="1", "2", … are fetched in that order as
+     soon as the page has loaded, one after another so they do not share the
+     line; a visitor who reaches a card first still gets it from the observer
+     above. Not under reduced motion, where the posters are the whole story,
+     and not for a visitor who asked the browser to save data. */
+  const eager = videos
+    .filter((video) => video.dataset.eager)
+    .sort((a, b) => Number(a.dataset.eager) - Number(b.dataset.eager));
+  const connection = navigator.connection || {};
+  const sparing = connection.saveData || /(^|-)2g$/.test(connection.effectiveType || '');
+  if (eager.length && !reducedMotion && !sparing) {
+    const next = () => {
+      const video = eager.shift();
+      if (!video) return;
+      if (!video.dataset.src) { next(); return; }
+      let done = false;
+      const advance = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        next();
+      };
+      /* Safari reports canplaythrough once the file is complete, Chrome once
+         it expects to keep up; either way the next film waits its turn, but
+         never longer than a slow line would make reasonable. */
+      const timer = setTimeout(advance, 8000);
+      video.addEventListener('canplaythrough', advance, { once: true });
+      video.addEventListener('error', advance, { once: true });
+      hydrate(video);
+    };
+    if (document.readyState === 'complete') next();
+    else window.addEventListener('load', next, { once: true });
+  }
 })();
 
 /* Posters wait as well. A poster attribute is fetched on page load wherever
