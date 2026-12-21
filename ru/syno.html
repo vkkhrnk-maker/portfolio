@@ -132,7 +132,8 @@
       .case-page--syno-proto .sidebar--case .sidebar__name { font-family: var(--font-body); }
       .case-page--syno-proto .topbar-right .lang-switch { margin-right: 20px; }
     }
-    .case-page--syno-proto .case__gap-card { justify-content: flex-start; }
+    /* Let the typographer measure the column before keeping a word pair together. */
+    .case-page--syno-proto .case__gap-card { min-width: var(--space-0); justify-content: flex-start; }
     .case-page--syno-proto #case-editor .syno-flow-film .syno-film-toggle { right: auto; left: 12px; bottom: 12px; }
     /* From 641px the results strip sits under the cover film, so the film
        starts where the other cases' covers do instead of a sliver at the
