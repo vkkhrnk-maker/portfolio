@@ -96,7 +96,7 @@ Cases: [Consultations case](itab-specialists.html "Consultations case"), [Produc
 
 ## Education
 
-**Design** — Pragmatica — UX Workshop & Big Practice UI (2025) · Uprock School — Product & UX/UI Certificate (2022–2024)
+**Design** — Designers — UX Workshop (2026) · Pragmatica — Big Practice UI (2025) · Uprock School — Product & UX/UI Certificate (2022–2024)
 **University** — M.S. in Ecology, Syktyvkar State University · B.S. in Geodesy, Ukhta State Technical University
 
 ## Languages
