@@ -41,7 +41,7 @@ Headline: Senior product designer for AI products and interaction design
 
 ## Summary
 
-Senior Product Designer with 4+ years of experience shipping end-to-end 0→1 products across iOS, Android, web, and desktop in Agile/Scrum teams. Focused on AI, HealthTech, E-Commerce, and Mobility. Skilled in Human-AI interaction, design systems, and Xcode/HTML prototyping.
+Senior Product Designer with 5 years of experience shipping end-to-end 0→1 products across iOS, Android, web, and desktop in Agile/Scrum teams. Focused on AI, HealthTech, E-Commerce, and Mobility. Skilled in Human-AI interaction, design systems, and Xcode/HTML prototyping.
 
 ## Experience
 
