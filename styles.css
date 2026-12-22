@@ -1117,9 +1117,10 @@ img {
 }
 
 /* Mobile: the default landscape ratio is a bit short on phones — give the
-   cover some more height. Scoped away from iTAB's split cover. */
+   cover some more height. Not the before / after cover, whose height comes
+   from the screen in it. */
 @media (max-width: 640px) {
-  .case__hero-image:not(.case__hero-image--itab) {
+  .case__hero-image:not(.case__hero-image--compare) {
     aspect-ratio: 1.2;
   }
 }
@@ -1186,111 +1187,12 @@ img {
   }
 }
 
-/* iTAB hero — the site's own plate. The olive water photograph that sat
-   here was labelled a temporary test and was the last per-brand background
-   left on a case cover; a token plate keeps the cover in the grey-plus-
-   magenta system and follows the dark theme without a second asset. */
-.case__hero-image--itab {
-  position: relative;
-  background: var(--bg-card);
-  border-radius: 0;
-  overflow: hidden;
-  aspect-ratio: 1032 / 600;
-}
-
-/* iTAB case cover — the exact desktop/mobile relationship used by the home
-   project card, placed on the plate. */
-.case__itab-cover {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 84%;
-  transform: translateX(-50%);
-  container-type: inline-size;
-}
-
-/* The desktop shot sits in the same monitor shell the home cover uses: the
-   phone beside it is a device, so an unframed browser screenshot next to it
-   read as a loose picture. Thin bezel, small corner — a 39px radius on a
-   landscape screen would turn it into a tablet. */
-.case__itab-cover-desktop {
-  position: absolute;
-  z-index: 1;
-  box-sizing: border-box;
-  left: 0;
-  top: 50%;
-  width: 73%;
-  height: auto;
-  aspect-ratio: 1370 / 1144;
-  transform: translateY(-50%);
-  object-fit: cover;
-  object-position: top center;
-  padding: clamp(4px, 0.55cqw, 9px);
-  --itab-screen-corner-fill: #fff;
-  background:
-    linear-gradient(var(--itab-screen-corner-fill), var(--itab-screen-corner-fill)) content-box,
-    linear-gradient(145deg, #4a4a4f 0%, #2a2a2d 22%, #1a1a1c 50%, #313135 78%, #4a4a4f 100%) border-box;
-  border-radius: clamp(12px, 1.3cqw, 22px);
-  box-shadow: none;
-  outline: none;
-}
-
-.case__itab-cover-mobile {
-  position: absolute;
-  z-index: 2;
-  box-sizing: border-box;
-  right: 0;
-  top: 8%;
-  width: auto;
-  height: 84%;
-  aspect-ratio: 504 / 1088;
-  object-fit: cover;
-  object-position: top center;
-  padding: 5px;
-  --itab-screen-corner-fill: #fff;
-  background:
-    linear-gradient(var(--itab-screen-corner-fill), var(--itab-screen-corner-fill)) content-box,
-    linear-gradient(145deg, #4a4a4f 0%, #2a2a2d 22%, #1a1a1c 50%, #313135 78%, #4a4a4f 100%) border-box;
-  border-radius: 39px;
-  box-shadow: none;
-}
-
-/* Legacy single-screen mobile fallback remains in the markup but is hidden;
-   the live hero now mirrors the home-card composition at every breakpoint. */
-.case__hero-split { display: none; }
-
-@media (max-width: 1199px) {
-  .case__hero-image--itab {
-    aspect-ratio: auto;
-    height: clamp(300px, 58vw, 700px);
-    overflow: hidden;
-  }
-  .case__hero-image--itab .case__hero-figma { display: block; }
-  .case__itab-cover {
-    top: 0;
-    bottom: 0;
-    left: 8%;
-    width: 84%;
-    height: 100%;
-    transform: none;
-  }
-  .case__itab-cover-desktop {
-    left: 0;
-    top: 50%;
-    width: 73%;
-    height: auto;
-    transform: translateY(-50%);
-    border-radius: clamp(16px, 1.6cqw, 28px);
-  }
-  .case__itab-cover-mobile {
-    left: auto;
-    right: 0;
-    top: 8%;
-    width: auto;
-    height: 84%;
-    border-radius: 39px;
-  }
+/* iTAB product card cover: the old card and the new one under a divider
+   (.case__compare further down). It brings its own plate and takes its height
+   from the screen, so the cover adds neither. */
+.case__hero-image--compare {
+  aspect-ratio: auto;
+  background: none;
 }
 
 /* Hero intro — used on case pages that need a sub-headline under the
@@ -1353,6 +1255,14 @@ img {
   letter-spacing: -0.8px;
   color: var(--text-primary);
   text-wrap: balance;
+}
+
+/* The direction of the change, read before the words. */
+.case__proof-arrow {
+  width: 0.82em;
+  height: 0.82em;
+  margin-right: 0.22em;
+  vertical-align: -0.06em;
 }
 
 /* iTAB case theme — green accent instead of magenta. Scoped to body class so
@@ -2536,6 +2446,13 @@ body.case-page--fill .case__outcome-body p {
   .case-meta--mobile .case-meta__item:nth-child(3) {
     order: 0;
   }
+}
+
+/* The -28/-12 pull above belongs to the 60px hero gap of the wide layout.
+   Below 1200 that gap is 32, and the pull left 4px between the intro and the
+   strip. */
+@media (max-width: 1199px) {
+  .case__proof-strip { margin: 0; }
 }
 
 /* Four proof chips do not fit one row on a narrow desktop or a tablet, so
@@ -5019,7 +4936,6 @@ html {
 
 /* ===== Tap-to-zoom lightbox ===== */
 .case__shot,
-.case__hero-plate img,
 .case__figure-desktop img {
   cursor: zoom-in;
 }
@@ -5488,39 +5404,6 @@ a, button, [role="button"], summary, label {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ===== iTAB case hero on phones =====
-   At 375 the composition put a 215px-wide desktop page behind a phone —
-   neither was readable. The phone screens have the whole case to themselves
-   further down, so the hero keeps the one thing it can actually show at
-   this width: the product page, framed, across the full plate. */
-@media (max-width: 640px) {
-  .case__hero-image--itab {
-    aspect-ratio: auto;
-    height: auto;
-    padding: 24px var(--page-x);
-  }
-
-  .case__hero-image--itab .case__itab-cover {
-    position: static;
-    width: 100%;
-    height: auto;
-    transform: none;
-  }
-
-  .case__itab-cover-desktop {
-    position: static;
-    width: 100%;
-    height: auto;
-    transform: none;
-    padding: 5px;
-    border-radius: 14px;
-  }
-
-  .case__itab-cover-mobile {
-    display: none;
-  }
-}
-
 /* ===== Media on a dark page =====
    The work is bright and the page is not, so at night every screenshot reads
    as a lamp on a black wall. A light dim takes the glare off without touching
@@ -5547,6 +5430,7 @@ a, button, [role="button"], summary, label {
   .project-card:hover :is(img, video),
   .case :is(img, video):hover,
   .case__figure:hover :is(img, video),
+  .case__compare:hover img,
   .intro__avatar:hover img {
     filter: none;
   }
@@ -6311,6 +6195,152 @@ a, button, [role="button"], summary, label {
   margin-top: 12px;
 }
 
+/* Before / after: one screen, two versions of it, a divider between them.
+   The old page is clipped from the right and the new one on top of it from
+   the left, so with no script the cover still shows both halves: at 66.3 the
+   old name, price and button are whole on the left and the new buying column
+   is whole on the right. The script brings the divider to rest at 12.5
+   (data-rest): the new card is all there, product photo included, and the old
+   one is a strip with its logo and price. The divider is a control of this
+   site, not of the store in the picture, so it wears the site's magenta and
+   not iTAB's green. The shell is the one the web boards wear. */
+.case__compare {
+  padding: var(--space-16) var(--space-24) var(--space-24);
+  background: var(--bg-card);
+}
+
+.case__compare-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-12);
+}
+
+.case__compare-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-heading-body);
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+/* One version fills the screen: the name of the hidden one steps back. */
+.case__compare.is-only-after .case__compare-label--before,
+.case__compare.is-only-before .case__compare-label--after { color: var(--text-tertiary); }
+
+.case__compare-frame {
+  position: relative;
+  padding: 5px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #4a4a4f 0%, #2a2a2d 22%, #1a1a1c 50%, #313135 78%, #4a4a4f 100%);
+}
+
+.case__compare-screen {
+  position: relative;
+  aspect-ratio: 1782 / 1003;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.case__compare .case__compare-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+/* Each version keeps to its own side. The old page loads first, and unclipped
+   it lay under the "After" label until the new one arrived. The spare pixel
+   goes under the new page, so no seam shows between the two. */
+.case__compare .case__compare-img--before {
+  clip-path: inset(0 calc(100% - var(--split) * 1% - 1px) 0 0);
+}
+
+/* The new page has transparent gaps, the old one must not show through. */
+.case__compare .case__compare-img--after {
+  background: #fff;
+  clip-path: inset(0 0 0 calc(var(--split) * 1%));
+}
+
+.case__compare-divider,
+.case__compare-range { display: none; }
+
+.has-js .case__compare-frame {
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.has-js .case__compare-divider {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: calc(5px + (100% - 10px) * var(--split) / 100);
+  display: block;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--button-primary);
+  pointer-events: none;
+}
+
+.case__compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: var(--button-primary);
+  color: var(--white);
+  box-shadow:
+    inset -3px -4px 14px 0 var(--btn-glow),
+    inset 3px 4px 14px 0 var(--btn-glow);
+}
+
+/* The range is the keyboard and screen-reader side of the divider; pointers
+   are read from the whole frame in case.js. */
+.has-js .case__compare-range {
+  position: absolute;
+  inset: 5px;
+  display: block;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.case__compare:not(.is-pointer) .case__compare-range:focus-visible + .case__compare-divider .case__compare-knob {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .case__compare { padding: var(--space-12); }
+  .case__compare-labels { margin-bottom: var(--space-8); }
+  .case__compare-frame { border-radius: 12px; }
+  .case__compare-screen {
+    aspect-ratio: 16 / 10;
+    border-radius: 7px;
+  }
+  /* Low on a phone: in the middle it would sit on the old price and the new
+     bottle, both of which are a few pixels wide there. */
+  .case__compare-knob {
+    top: 84%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+  }
+}
+
 /* The two shipped web screens of a pair sit side by side on desktop rather
    than stacked. Stacked, this one section ran 2625px — twice any other in
    the case and a fifth of the whole page — for two landscape screens that
@@ -6340,11 +6370,11 @@ video.case__itab-board-desktop,
 }
 
 @media (max-width: 1199px) {
-  .case-page--itab-sp .case__title { order: 1; }
-  .case-page--itab-sp .case__intro { order: 2; }
-  .case-page--itab-sp .case__hero-image { order: 3; }
-  .case-page--itab-sp .case__proof-strip { order: 4; }
-  .case-page--itab-sp .case-meta--mobile { order: 5; }
+  .case-page--itab .case__title { order: 1; }
+  .case-page--itab .case__intro { order: 2; }
+  .case-page--itab .case__hero-image { order: 3; }
+  .case-page--itab .case__proof-strip { order: 4; }
+  .case-page--itab .case-meta--mobile { order: 5; }
 }
 
 /* ── iTAB specialists cover: live specialist card (itab-live.js) ─────────

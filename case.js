@@ -1,5 +1,5 @@
 /* Shared case-study interactions: scroll-reveal + slider swipe dots +
-   tap-to-zoom lightbox. Loaded with `defer` on hooh.html / itab.html and
+   before / after divider + tap-to-zoom lightbox. Loaded with `defer` on hooh.html / itab.html and
    the fill pages (which use it for the lightbox only — they have no
    .case__slider and no `.has-js`, so the other blocks are no-ops there).
    The `.has-js` class is set synchronously in <head> so the reveal
@@ -15,9 +15,11 @@
   const ru = (document.documentElement.lang || '').toLowerCase().startsWith('ru');
   const t = ru
     ? { dot: 'Перейти к экрану ', dialog: 'Увеличенный экран', close: 'Закрыть',
-        recording: 'Увеличенная запись экрана', enlarge: 'Увеличить: ', screen: 'экран' }
+        recording: 'Увеличенная запись экрана', enlarge: 'Увеличить: ', screen: 'экран',
+        compare: (n) => 'До: ' + n + '%, после: ' + (100 - n) + '%' }
     : { dot: 'Go to screen ', dialog: 'Enlarged screen', close: 'Close',
-        recording: 'Enlarged screen recording', enlarge: 'Enlarge: ', screen: 'screen' };
+        recording: 'Enlarged screen recording', enlarge: 'Enlarge: ', screen: 'screen',
+        compare: (n) => 'Before: ' + n + '%, after: ' + (100 - n) + '%' };
 
   /* ---- Scroll-reveal --------------------------------------------------- */
   (() => {
@@ -106,6 +108,143 @@
       slider.addEventListener('scroll', () => {
         if (!ticking) { ticking = true; requestAnimationFrame(setActive); }
       }, { passive: true });
+    });
+  })();
+
+  /* ---- Before / after divider ------------------------------------------ */
+  (() => {
+    document.querySelectorAll('.case__compare').forEach((root) => {
+      const frame = root.querySelector('.case__compare-frame');
+      const screen = root.querySelector('.case__compare-screen');
+      const range = root.querySelector('.case__compare-range');
+      if (!frame || !screen || !range) return;
+
+      /* It comes to rest almost fully on the new version, with a strip of the
+         old one left at the edge as the hint that there is more to pull out. */
+      const rest = parseFloat(root.dataset.rest);
+      let pos = parseFloat(root.style.getPropertyValue('--split'));   // what is painted
+      let target = rest;   // where it is heading
+      let ease = 40;       // ms the divider takes to catch up, by who moves it
+      let last = 0;
+      let raf = 0;
+      let used = false;    // the viewer has moved it at least once
+
+      const paint = () => {
+        root.style.setProperty('--split', pos.toFixed(2));
+        root.classList.toggle('is-only-after', pos < 4);
+        root.classList.toggle('is-only-before', pos > 96);
+      };
+
+      const step = (now) => {
+        const dt = Math.min(64, now - last || 16);
+        last = now;
+        const left = target - pos;
+        if (reducedMotion || Math.abs(left) < 0.05) {
+          pos = target;
+          raf = 0;
+        } else {
+          pos += left * (1 - Math.exp(-dt / ease));
+          raf = requestAnimationFrame(step);
+        }
+        paint();
+      };
+
+      const go = (value, ms) => {
+        used = true;
+        target = Math.min(100, Math.max(0, value));
+        ease = ms;
+        const shown = Math.round(target);
+        range.value = shown;
+        range.setAttribute('aria-valuetext', t.compare(shown));
+        if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+      };
+
+      const at = (e) => {
+        const box = screen.getBoundingClientRect();
+        return (e.clientX - box.left) / box.width * 100;
+      };
+
+      let startX = 0;
+      let grab = 0;        // keeps the divider under the same point of the knob
+      let dragging = false;
+
+      frame.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || !e.isPrimary) return;
+        startX = e.clientX;
+        const px = (at(e) - pos) / 100 * screen.clientWidth;
+        grab = Math.abs(px) <= 22 ? pos - at(e) : 0;
+        frame.setPointerCapture(e.pointerId);
+        /* A finger may be starting a page scroll, so it moves nothing yet;
+           a mouse press is always meant for the divider. */
+        dragging = e.pointerType === 'mouse';
+        if (dragging) {
+          e.preventDefault();
+          root.classList.add('is-pointer');
+          range.focus({ preventScroll: true });
+          go(at(e) + grab, 60);
+        }
+      });
+
+      frame.addEventListener('pointermove', (e) => {
+        if (!frame.hasPointerCapture(e.pointerId)) return;
+        if (!dragging && Math.abs(e.clientX - startX) > 6) dragging = true;
+        if (dragging) go(at(e) + grab, 40);
+      });
+
+      frame.addEventListener('pointerup', (e) => {
+        if (!dragging && frame.hasPointerCapture(e.pointerId) && !grab) go(at(e), 90);
+        dragging = false;
+      });
+      frame.addEventListener('pointercancel', () => { dragging = false; });
+
+      range.addEventListener('input', () => go(Number(range.value), 60));
+      /* The ring belongs to the keyboard: a mouse press focuses the range too,
+         so that the arrows go on from where the mouse left it. */
+      range.addEventListener('keydown', () => root.classList.remove('is-pointer'));
+      range.addEventListener('blur', () => root.classList.remove('is-pointer'));
+
+      range.setAttribute('aria-valuetext', t.compare(Number(range.value)));
+
+      /* It waits half and half, and the first time it is on screen the new
+         version slides over the old one: someone who never touches the divider
+         still sees what was replaced. Once, and never under reduced motion,
+         where it is simply at rest. */
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        pos = rest;
+        paint();
+        return;
+      }
+
+      const settle = () => {
+        const from = pos;
+        const start = performance.now();
+        const tick = (now) => {
+          if (used) return;
+          const k = Math.min(1, Math.max(0, now - start) / 1400);
+          pos = from + (rest - from) * (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
+          paint();
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      /* On a phone the cover is on screen from the start, so the slide also
+         waits for both pictures, the first-load veil and the cover's reveal. */
+      const html = document.documentElement;
+      const plate = root.closest('.case__hero-image') || root;
+      const pictures = Array.from(root.querySelectorAll('img'));
+      const whenShown = () => {
+        const shown = pictures.every((img) => img.complete)
+          && !html.classList.contains('site-loading')
+          && getComputedStyle(plate).opacity === '1';
+        if (shown) setTimeout(settle, 700);
+        else requestAnimationFrame(whenShown);
+      };
+      const seen = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        whenShown();
+      }, { threshold: 0.6 });
+      seen.observe(frame);
     });
   })();
 
@@ -209,7 +348,7 @@
        zoomed video keeps looping in the lightbox, picked up from the
        exact frame the inline copy was on. */
     const zoomables = document.querySelectorAll(
-      '.case__shot, .case__hero-plate img, .case__figure-desktop img, .case__figure-desktop .syno-walkthrough-video, .syno-phone-film .syno-walkthrough-video, .syno-flow-film .syno-walkthrough-video, .syno-phone-still, .shot img, .shot video'
+      '.case__shot, .case__figure-desktop img, .case__figure-desktop .syno-walkthrough-video, .syno-phone-film .syno-walkthrough-video, .syno-flow-film .syno-walkthrough-video, .syno-phone-still, .shot img, .shot video'
     );
     if (!zoomables.length) return;
     /* Lets the stylesheet scope zoom affordances (cursor) to pages where

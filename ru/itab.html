@@ -122,7 +122,7 @@
         <h1 class="case__title">iTAB — редизайн карточки товара</h1>
         <p class="case__intro">iTAB — магазин товаров для здоровья. Я пересобрала карточку для веба и мобильного: выстроила информацию вокруг решения о покупке, добавила сигналы доверия и продумала состояния наличия.</p>
         <dl class="case__proof-strip" aria-label="Результаты проекта коротко">
-          <div><dt>Воронка</dt><dd>Реже уходят с карточки, чаще добавляют в корзину</dd></div>
+          <div><dt>Воронка</dt><dd><svg class="case__proof-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="4"/><polyline points="5 11 12 4 19 11"/></svg>Чаще&nbsp;добавляют в корзину</dd></div>
           <div><dt>Нет в наличии</dt><dd>Ожидание или аналог вместо ухода</dd></div>
           <div><dt>Внедрение</dt><dd>Весь каталог, около 2 000 товаров</dd></div>
         </dl>
@@ -140,13 +140,22 @@
             <dd>2025</dd>
           </div>
         </dl>
-        <div class="case__hero-image case__hero-image--itab">
-          <div class="case__hero-figma case__itab-cover" data-shimmer>
-            <img class="case__itab-cover-desktop" src="../assets/itab-desktop.webp?v=1" alt="Страница товара iTAB — десктопный веб" loading="eager" width="1370" height="1144">
-            <img class="case__itab-cover-mobile" src="../assets/itab-mobile.webp?v=1" alt="Карточка товара iTAB — мобильный экран" loading="eager" width="504" height="1088">
-          </div>
-          <div class="case__hero-split">
-            <div class="case__hero-plate"><img src="../assets/itab-mobile.webp?v=1" alt="Мобильная карточка товара iTAB" loading="eager" width="504" height="1088"></div>
+        <div class="case__hero-image case__hero-image--compare">
+          <div class="case__compare" style="--split: 66.3" data-rest="12.5">
+            <div class="case__compare-labels">
+              <span class="case__compare-label case__compare-label--before">До</span>
+              <span class="case__compare-label case__compare-label--after">После</span>
+            </div>
+            <div class="case__compare-frame">
+              <div class="case__compare-screen" data-shimmer>
+                <img class="case__compare-img case__compare-img--before" src="../assets/case-itab-before.webp?v=3" alt="Старая карточка товара iTAB: слева название, теги и цена, кнопка Add to cart далеко от цены, фото справа, ниже описание" loading="eager" width="1440" height="967">
+                <img class="case__compare-img case__compare-img--after" src="../assets/itab-desktop.webp?v=2" alt="Новая карточка товара iTAB: фото, название, объём, проверка состава и отзывы рядом, справа колонка с ценой, кнопкой и доставкой" loading="eager" width="1370" height="1144">
+              </div>
+              <input class="case__compare-range" type="range" min="0" max="100" step="1" value="13" aria-label="Сравнить старую и новую карточку">
+              <span class="case__compare-divider" aria-hidden="true">
+                <svg class="case__compare-knob" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 16 11 22 17 28"/><polyline points="27 16 33 22 27 28"/></svg>
+              </span>
+            </div>
           </div>
         </div>
       </header>
@@ -166,7 +175,7 @@
         </div>
         <div class="case__block">
           <h2 class="case__block-title">Что изменилось</h2>
-          <p class="case__block-body">Карточка теперь следует логике решения о покупке: понять, подходит ли товар; проверить состав и подтверждения; сравнить варианты; купить. Даже если товара нет, сценарий не обрывается.</p>
+          <p class="case__block-body">Раньше цена и кнопка стояли далеко друг от друга, а проверки состава на первом экране не было. Теперь цена, кнопка и доставка собраны в одной колонке, а проверка состава и отзывы стоят рядом с товаром. Даже если товара нет, сценарий не обрывается.</p>
         </div>
       </section>
 
@@ -274,7 +283,7 @@
       <section class="case__outcome">
         <h2 class="case__outcome-title">Результат</h2>
         <div class="case__outcome-body">
-          <p>После запуска метрики улучшились на всех изменённых шагах воронки.</p>
+          <p>Карточку внедрили в магазине. После запуска товары стали чаще добавлять в корзину, а уходить с карточки стали реже.</p>
           <p><strong>«Нет в наличии» больше не тупик:</strong> часть посетителей продолжила путь через подписку на поступление или альтернативы, а не ушла.</p>
           <p><strong>Одна система карточки:</strong> доверие, наличие и состояния покупки устроены одинаково во всех категориях.</p>
         </div>
