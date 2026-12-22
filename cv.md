@@ -20,6 +20,8 @@
                            first "·" is the date; the rest is the meta line.
                            A role with only dates is fine: **Mar 2022 – Present**
        - bullet            a bullet under the current role
+                           **...** inside it lifts one fact on the web page;
+                           the print sheet drops the marks
        Cases: [x](y "z"), ...
                            optional links to case studies for that role: x is
                            the button on the page, "z" the short name on the
@@ -49,7 +51,7 @@ Senior Product Designer with 5 years of experience shipping end-to-end 0→1 pro
 **Oct 2026 – Present · US B2C startup · Mobility · iOS, web & desktop · Fuel & EV route planning**
 
 - Own end-to-end UX, information architecture, and user journeys for route planning, station discovery, and stop selection.
-- Build interactive iOS (Xcode) and web prototypes to validate complex interaction logic and accelerate engineering handoff.
+- Build **interactive iOS (Xcode) and web prototypes** to validate complex interaction logic and accelerate engineering handoff.
 - Lead cross-functional collaboration with product and engineering leads to shape the roadmap, run user research, and drive product decisions.
 
 ### Product Designer — Syno
@@ -57,7 +59,7 @@ Senior Product Designer with 5 years of experience shipping end-to-end 0→1 pro
 
 - Shaped product strategy and feature prioritization, unifying the account architecture to expand an open-call tool into an artist portfolio platform.
 - Aligned stakeholders on requirements and a phased release strategy, shipping the public platform first and deferring dashboards.
-- Designed core flows (Art Map, profiles, submissions) on a 3-layer token system, prototyped in code, and led design QA, generating 50+ open-call applications.
+- Designed core flows (Art Map, profiles, submissions) on a 3-layer token system, prototyped in code, and led design QA, generating **50+ open-call applications**.
 
 Cases: [Case study](syno.html "Case study")
 
@@ -66,7 +68,7 @@ Cases: [Case study](syno.html "Case study")
 
 - Designed and shipped the first release alongside PM and engineering teams, establishing product strategy and multi-role workflows.
 - Built an AI response verification and trust model: source citations on every claim, uncertainty states, context control, and 1-tap access to original documents.
-- Designed a 10-tool workspace in 6 weeks (Smart Fill, signatures, markup, versioning) and prototyped interactions in Xcode with full design-system handoff.
+- Designed a **10-tool workspace in 6 weeks** (Smart Fill, signatures, markup, versioning) and prototyped interactions in Xcode with full design-system handoff.
 
 Cases: [MVP case](hooh.html "MVP case"), [Workspace case](hooh-fill.html "Workspace case")
 
@@ -75,14 +77,14 @@ Cases: [MVP case](hooh.html "MVP case"), [Workspace case](hooh-fill.html "Worksp
 
 - Led product design across app and web: redesigning homepage, catalog navigation, checkout flows, and product cards.
 - Designed specialist onboarding, schedule, and dashboard alongside client booking and dual-timezone checkout.
-- Ran UX audit and competitor analysis; added quantity controls, restock alerts, and alternatives, cutting drop-offs, lifting add-to-cart, and scaling across the catalog.
+- Ran UX audit and competitor analysis; added quantity controls, restock alerts, and alternatives, **cutting drop-offs, lifting add-to-cart**, and scaling across the catalog.
 
 Cases: [Consultations case](itab-specialists.html "Consultations case"), [Product card case](itab.html "Product card case")
 
 ### UX/UI Designer — Infomedia
 **Mar 2022 – May 2023 · Digital agency**
 
-- Designed web and mobile communication interfaces for a national rail operator, translating complex engineering specifications into clear user flows.
+- Designed web and mobile communication interfaces for a **national rail operator**, translating complex engineering specifications into clear user flows.
 
 ## Skills
 

@@ -50,6 +50,20 @@ LABELS = {
            "download": "Скачать PDF — на английском", "prefix": "../"},
 }
 
+# The screen each case shows beside its role, keyed by the href of the Cases:
+# line. "phone" goes in the homepage's iPhone shell, "monitor" in the window
+# one. They are the homepage cards' own stills, cut down to 480 / 1200 px wide.
+SHOTS = {
+    "syno.html": ("monitor", "cv-syno.webp", 1200, 675),
+    "hooh.html": ("phone", "cv-hooh-mvp.webp", 480, 1045),
+    "hooh-fill.html": ("phone", "cv-hooh-workspace.webp", 480, 1045),
+    "itab-specialists.html": ("phone", "cv-itab-consultations.webp", 480, 1045),
+    "itab.html": ("phone", "cv-itab-card.webp", 480, 1045),
+}
+
+ARROW = ('<svg class="icon-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">'
+         '<path d="M3 13 13 3M4.5 3H13v8.5" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>')
+
 
 class SourceError(Exception):
     """A line in cv.md that the builder will not guess at."""
@@ -177,14 +191,51 @@ def summary_html(doc, absolute=False):
 
 
 def bind_dashes(escaped):
-    """Keep a spaced dash on the line of the word before it.
+    """Keep a spaced dash or middle dot on the line of the word before it.
 
-    A line that opens with "—" reads as a broken sentence, and Russian
+    A line that opens with "—" or "·" reads as a broken sentence, and Russian
     typography rules it out. The site pages get no typographer.js pass, so the
     page text binds its dashes here. The print sheet is left alone: its text
     layer is what an ATS reads.
     """
-    return escaped.replace(" — ", "&nbsp;— ")
+    return escaped.replace(" — ", "&nbsp;— ").replace(" · ", "&nbsp;· ")
+
+
+def bind_words(rendered):
+    """Keep hyphenated words and "6 weeks" in one piece.
+
+    A browser breaks a line at any hyphen, so "design-system" and "drop-offs"
+    came apart across two lines. Runs on rendered HTML and leaves tags alone.
+    """
+    def words(run):
+        run = re.sub(r"(?<![\w-])\w+(?:-\w+)+(?![\w-])", r'<span class="cv__nb">\g<0></span>', run)
+        return re.sub(r"(\d\+?) (?=[^\W\d]|<span)", r"\1&nbsp;", run)
+    return "".join(part if part.startswith("<") else words(part)
+                   for part in re.split(r"(<[^>]+>)", rendered))
+
+
+def split_title(title):
+    """'Role — Company' -> (role, company): the page sets them apart."""
+    role, sep, company = title.rpartition(" — ")
+    if not sep:
+        raise SourceError(f"role {title!r}: expected '### Role — Company'")
+    return role, company
+
+
+def works_html(cases, prefix):
+    """The case links as pictures of the work: the plate and its label are one link."""
+    out = []
+    for c in cases:
+        if c["href"] not in SHOTS:
+            raise SourceError(f"no picture for the case {c['href']!r}: add it to SHOTS in build-cv.py")
+        kind, name, w, h = SHOTS[c["href"]]
+        shell = "project-card__phone-video" if kind == "phone" else "cv__monitor"
+        head, _, last = inline(c["label"]).rpartition(" ")
+        out += [f'              <a class="cv__work cv__work--{kind}" href="{html.escape(c["href"])}">',
+                f'                <span class="cv__plate"><span class="{shell}"><img src="{prefix}assets/{name}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></span></span>',
+                f'                <span class="cv__work-label">{head} <span class="cv__nb">{last}{ARROW}</span></span>',
+                '              </a>']
+    return out
 
 
 def page_body(doc, lang="en"):
@@ -194,14 +245,14 @@ def page_body(doc, lang="en"):
     a = p.append
 
     def text(s):
-        return bind_dashes(inline(s))
+        return bind_words(bind_dashes(inline(s)))
 
     a('      <header class="cv__hero">')
     a('        <p class="cv__eyebrow">CV</p>')
     # The headline is the one line written for the page rather than the sheet.
     headline = doc["meta"].get("Headline", doc["role"])
-    a(f'        <h1 class="cv__title">{nbsp_last(text(headline))}</h1>')
-    a(f'        <p class="cv__summary">{bind_dashes(summary_html(doc))}</p>')
+    a(f'        <h1 class="cv__title">{nbsp_last(bind_dashes(inline(headline)))}</h1>')
+    a(f'        <p class="cv__summary">{bind_words(bind_dashes(summary_html(doc)))}</p>')
     a('        <div class="cv__actions">')
     a('          <!-- ?v= is bumped whenever the PDF is re-rendered from cv-print.html,')
     a('               since it is replaced in place and would otherwise stay cached. -->')
@@ -219,30 +270,38 @@ def page_body(doc, lang="en"):
     if tg:
         a(f'          <a class="btn btn--light" href="https://t.me/{html.escape(tg)}" target="_blank" rel="noopener">Telegram</a>')
     a('        </div>')
+    # The sidebar's facts. It is hidden below 1200px, and the location and the
+    # languages went missing with it: phones get them here, as on the cases.
+    a('        {{META}}')
     a('      </header>')
     a('')
-    a('      <section class="cv__section" aria-labelledby="cv-experience">')
-    a(f'        <h2 class="cv__section-title" id="cv-experience">{L["experience"]}</h2>')
+    # The company leads each row and the role sits in the next column: with
+    # "Product Designer" in front, four headings in a row opened the same.
+    a(f'      <section aria-label="{L["experience"]}">')
     for r in doc["experience"]:
+        role, company = split_title(r["title"])
         a('')
-        a('        <div class="cv__role">')
-        a('          <div class="cv__role-head">')
-        a(f'            <h3 class="cv__role-title">{text(r["title"])}</h3>')
-        a(f'            <p class="cv__role-dates">{inline(r["dates"])}</p>')
-        a('          </div>')
+        a('        <article class="cv__row">')
+        a(f'          <h2 class="cv__company">{inline(company)}</h2>')
+        a('          <div class="cv__role">')
+        a('            <div class="cv__role-head">')
+        a(f'              <h3 class="cv__role-title">{text(role)}</h3>')
+        a(f'              <p class="cv__role-dates">{bind_dashes(inline(sentence_case(r["dates"])))}</p>')
+        a('            </div>')
         if r["meta"]:
-            a(f'          <p class="cv__role-meta">{text(sentence_case(r["meta"]))}</p>')
-        if r["bullets"]:
-            a('          <ul class="cv__list">')
-            for b in r["bullets"]:
-                a(f'            <li>{text(b)}</li>')
-            a('          </ul>')
+            a(f'            <p class="cv__role-meta">{text(sentence_case(r["meta"]))}</p>')
+        a(f'            <div class="cv__detail{" cv__detail--works" if r["cases"] else ""}">')
+        a('              <ul class="cv__list">')
+        for b in r["bullets"]:
+            a(f'                <li>{text(b)}</li>')
+        a('              </ul>')
         if r["cases"]:
-            a('          <p class="cv__role-links">')
-            for c in r["cases"]:
-                a(f'            <a class="btn btn--light" href="{html.escape(c["href"])}">{inline(c["label"])}</a>')
-            a('          </p>')
-        a('        </div>')
+            a('              <div class="cv__works">')
+            p.extend(works_html(r["cases"], L["prefix"]))
+            a('              </div>')
+        a('            </div>')
+        a('          </div>')
+        a('        </article>')
     a('      </section>')
 
     for key, heading, anchor in (("skills", L["skills"], "cv-skills"),
@@ -251,7 +310,7 @@ def page_body(doc, lang="en"):
         if not doc[key]:
             continue
         a('')
-        a(f'      <section class="cv__section" aria-labelledby="{anchor}">')
+        a(f'      <section class="cv__row cv__section" aria-labelledby="{anchor}">')
         a(f'        <h2 class="cv__section-title" id="{anchor}">{heading}</h2>')
         a('        <dl class="cv__defs">')
         for row in doc[key]:
@@ -319,7 +378,8 @@ def print_body(doc):
         if r["bullets"]:
             a('    <ul>')
             for b in r["bullets"]:
-                a(f'      <li>{inline(b)}</li>')
+                # ** lifts one fact per role on the web page only.
+                a(f'      <li>{inline(b.replace("**", ""))}</li>')
             a('    </ul>')
         a('  </div>')
     a('')
@@ -415,6 +475,13 @@ def render(template_path, body, out_path):
     tpl = open(template_path, encoding="utf-8").read()
     if "{{BODY}}" not in tpl:
         raise SourceError(f"{template_path} has no {{{{BODY}}}} placeholder")
+    # One wording for both copies of the facts: the phone block is the
+    # template's own sidebar list.
+    if "{{META}}" in body:
+        meta = re.search(r'<dl class="case-meta">.*?</dl>', tpl, re.S)
+        if not meta:
+            raise SourceError(f'{template_path} has no sidebar <dl class="case-meta">')
+        body = body.replace("{{META}}", meta[0].replace('"case-meta"', '"case-meta case-meta--mobile"').replace("\n", "\n  "))
     out = tpl.replace("{{BODY}}", body)
     out = out.replace("{{STYLES}}", asset_ref("styles.min.css"))
     out = out.replace("{{TYPOGRAPHER}}", asset_ref("typographer.js"))
